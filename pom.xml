@@ -12,10 +12,10 @@
         <module>jquick-bi-data</module>
         <module>jquick-bi-server</module>
         <module>jquick-bi-visual</module>
-        <module>jquick-bi-auth</module>
     </modules>
     <properties>
        <javelin.version>2.9.0</javelin.version>
+       <jquick.json.version>1.6.0</jquick.json.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -24,8 +24,33 @@
         <dependencies>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-data</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-server</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-visual</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
                 <artifactId>javelin-core</artifactId>
                 <version>${javelin.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-json</artifactId>
+                <version>${jquick.json.version}</version>
             </dependency>
           
         </dependencies>
