@@ -7,8 +7,18 @@
     <artifactId>jquick-bi</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
+    <modules>
+        <module>jquick-bi-core</module>
+        <module>jquick-bi-data</module>
+        <module>jquick-bi-server</module>
+        <module>jquick-bi-visual</module>
+        <module>jquick-bi-auth</module>
+    </modules>
     <properties>
        <javelin.version>2.9.0</javelin.version>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencyManagement>
         <dependencies>
