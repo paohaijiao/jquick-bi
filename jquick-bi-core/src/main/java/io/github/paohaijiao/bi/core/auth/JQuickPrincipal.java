@@ -22,7 +22,7 @@ import java.util.Collection;
 import java.util.Map;
 
 /**
- * 授权主体只读契约。具体实现与持久化由存储鉴权模块提供。
+ * 授权主体。
  *
  * <p>线程安全：实现需保证读取方法不修改内部状态。</p>
  */

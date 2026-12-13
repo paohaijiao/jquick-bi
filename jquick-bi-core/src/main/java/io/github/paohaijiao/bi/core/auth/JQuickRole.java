@@ -21,7 +21,7 @@ package io.github.paohaijiao.bi.core.auth;
 import java.util.Collection;
 
 /**
- * 角色只读契约。
+ * 角色。
  *
  * <p>线程安全：实现需保证读取方法不修改内部状态。</p>
  */

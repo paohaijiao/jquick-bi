@@ -19,7 +19,7 @@
 package io.github.paohaijiao.bi.core.auth;
 
 /**
- * 权限只读契约。资源与动作共同定位一条权限规则。
+ * 权限。
  *
  * <p>线程安全：实现需保证读取方法不修改内部状态。</p>
  */

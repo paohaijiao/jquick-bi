@@ -21,7 +21,7 @@ package io.github.paohaijiao.bi.core.auth;
 import java.util.Map;
 
 /**
- * 会话只读契约。会话持久化与续期由鉴权模块负责。
+ * 会话。
  *
  * <p>线程安全：实现需保证读取方法不修改内部状态。</p>
  */
