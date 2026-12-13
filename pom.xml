@@ -52,6 +52,7 @@
                 <artifactId>jquick-json</artifactId>
                 <version>${jquick.json.version}</version>
             </dependency>
+
           
         </dependencies>
 
