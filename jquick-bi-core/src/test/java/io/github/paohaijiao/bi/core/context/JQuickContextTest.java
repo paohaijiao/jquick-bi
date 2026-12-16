@@ -83,8 +83,7 @@ class JQuickContextTest {
                 .variables(variables)
                 .build();
 
-        JQuickBIContext restored = JQuickJsonUtils.fromJson(
-                JQuickJsonUtils.toJson(source), JQuickBIContext.class);
+        JQuickBIContext restored = JQuickJsonUtils.fromJson(JQuickJsonUtils.toJson(source), JQuickBIContext.class);
         assertEquals("tenant-a", restored.getTenantId());
         assertEquals("en_US", restored.getLocale());
         assertEquals("east", restored.getVariable("region"));
