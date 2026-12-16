@@ -10,12 +10,21 @@
     <modules>
         <module>jquick-bi-core</module>
         <module>jquick-bi-data</module>
+        <module>jquick-bi-semantic</module>
+        <module>jquick-bi-query</module>
         <module>jquick-bi-server</module>
         <module>jquick-bi-visual</module>
+        <module>jquick-bi-store</module>
+        <module>jquick-bi-ast</module>
+        <module>jquick-bi-interact</module>
+        <module>jquick-bi-designer</module>
     </modules>
     <properties>
        <javelin.version>2.9.0</javelin.version>
        <jquick.json.version>1.6.0</jquick.json.version>
+       <jquick.connector.version>2.1.0</jquick.connector.version>
+       <jquick.pdf.version>4.0.0</jquick.pdf.version>
+       <h2.version>2.2.224</h2.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -30,6 +39,16 @@
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
                 <artifactId>jquick-bi-data</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-semantic</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-query</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -52,8 +71,43 @@
                 <artifactId>jquick-json</artifactId>
                 <version>${jquick.json.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-connector</artifactId>
+                <version>${jquick.connector.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-pdfx</artifactId>
+                <version>${jquick.pdf.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-store</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-ast</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-interact</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-designer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.h2database</groupId>
+                <artifactId>h2</artifactId>
+                <version>${h2.version}</version>
+            </dependency>
 
-          
+
         </dependencies>
 
     </dependencyManagement>

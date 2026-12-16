@@ -24,6 +24,7 @@ package io.github.paohaijiao.bi.core.canvas;
  * <p>线程安全：枚举常量不可变。</p>
  */
 public enum JQuickElementType {
+
     CHART,
 
     TABLE,

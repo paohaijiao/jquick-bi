@@ -48,6 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class JQuickLicenseContractTest {
 
     private static final JQuickFeatureKey FREE_KEY = JQuickFeatureKey.of("element.text", JQuickFeatureTier.FREE);
+
     private static final JQuickFeatureKey PAID_KEY = JQuickFeatureKey.of("element.chart.gauge", JQuickFeatureTier.PAID);
 
     private final JQuickBIContext context = JQuickBIContext.builder().tenantId("tenant-a").build();

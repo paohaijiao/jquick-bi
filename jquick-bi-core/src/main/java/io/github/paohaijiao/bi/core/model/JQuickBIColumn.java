@@ -47,11 +47,6 @@ public class JQuickBIColumn {
     /**
      * 构造列定义。
      *
-     * @param name     列标识，不可为空
-     * @param label    展示名称
-     * @param dataType 数据类型，不可为 null
-     * @param nullable 是否允许空值
-     * @param ordinal  列下标，从 0 开始
      */
     public JQuickBIColumn(String name, String label, JQuickDataType dataType, boolean nullable, int ordinal) {
         setName(name);

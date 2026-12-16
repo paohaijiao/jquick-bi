@@ -54,7 +54,6 @@ class JQuickContextTest {
     void withVariableCreatesIndependentCopy() {
         JQuickBIContext original = JQuickBIContext.builder().tenantId("tenant-a").build();
         JQuickBIContext copy = original.withVariable("region", "east");
-
         assertEquals("east", copy.getVariable("region"));
         assertEquals(null, original.getVariable("region"));
         assertThrows(UnsupportedOperationException.class, () -> copy.getVariables().put("x", 1));

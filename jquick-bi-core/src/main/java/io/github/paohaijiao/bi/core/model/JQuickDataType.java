@@ -29,14 +29,23 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 public enum JQuickDataType {
 
     STRING("string"),
+
     INTEGER("integer"),
+
     LONG("long"),
+
     DECIMAL("decimal"),
+
     DOUBLE("double"),
+
     BOOLEAN("boolean"),
+
     DATE("date"),
+
     DATETIME("datetime"),
+
     TIME("time"),
+
     OBJECT("object");
 
     private final String typeName;

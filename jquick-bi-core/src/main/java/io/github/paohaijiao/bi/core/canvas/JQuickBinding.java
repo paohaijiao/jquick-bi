@@ -24,15 +24,12 @@ import java.util.Map;
 
 /**
  * 画布元素的数据绑定。
- *
- * <p>线程安全：实现需保证读取方法返回不可变视图。</p>
  */
 public interface JQuickBinding {
 
     /**
      * 返回被引用的数据集定义标识。
      *
-     * @return 数据集定义标识
      */
     String getDataSetDefinitionId();
 

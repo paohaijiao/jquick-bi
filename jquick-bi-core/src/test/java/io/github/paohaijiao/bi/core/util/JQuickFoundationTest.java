@@ -18,6 +18,8 @@
  */
 package io.github.paohaijiao.bi.core.util;
 
+import com.github.paohaijiao.model.JSONArray;
+import com.github.paohaijiao.model.JSONObject;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.render.JQuickStyleDeclaration;
@@ -104,6 +106,17 @@ class JQuickFoundationTest {
         String pretty = JQuickJsonUtils.prettyPrint(json, 2);
         assertTrue(pretty.contains("\n"));
         assertTrue(pretty.contains("\"name\": \"值\""));
+    }
+
+    @Test
+    void jsonUtilsKeepsFalseLiteralsWhenReadingJson() {
+        JSONObject object = JQuickJsonUtils.fromJson(
+                "{\"enabled\":false,\"text\":\"false\"}", JSONObject.class);
+        assertEquals(Boolean.FALSE, object.get("enabled"));
+        assertEquals("false", object.get("text"));
+        JSONArray array = JQuickJsonUtils.fromJson("[true,false]", JSONArray.class);
+        assertEquals(Boolean.TRUE, array.get(0));
+        assertEquals(Boolean.FALSE, array.get(1));
     }
 
     @Test

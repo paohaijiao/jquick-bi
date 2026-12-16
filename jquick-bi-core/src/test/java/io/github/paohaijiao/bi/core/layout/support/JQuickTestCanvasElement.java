@@ -33,28 +33,33 @@ import java.util.Map;
 public class JQuickTestCanvasElement implements JQuickCanvasElement {
 
     private String id;
+
     private JQuickElementType elementType;
+
     private int x;
+
     private int y;
+
     private int width;
+
     private int height;
+
     private int zIndex;
+
     private boolean visible = true;
+
     private boolean locked;
+
     private String parentId;
+
     private JQuickBinding binding;
+
     private JQuickStyleDeclaration style = new JQuickStyleDeclaration();
+
     private Map<String, Object> properties = new LinkedHashMap<String, Object>();
 
     /**
      * 构造测试元素。
-     *
-     * @param id   元素标识
-     * @param type 元素类型
-     * @param x    横坐标
-     * @param y    纵坐标
-     * @param w    宽度
-     * @param h    高度
      */
     public JQuickTestCanvasElement(String id, JQuickElementType type, int x, int y, int w, int h) {
         this.id = id;

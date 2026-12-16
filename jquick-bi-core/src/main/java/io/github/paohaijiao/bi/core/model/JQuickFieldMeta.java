@@ -45,11 +45,6 @@ public class JQuickFieldMeta {
     /**
      * 构造字段元数据。
      *
-     * @param name     字段标识，不可为空
-     * @param label    展示名称
-     * @param dataType 数据类型，不可为 null
-     * @param nullable 是否允许空值
-     * @throws JQuickBIException 字段标识为空或数据类型为 null
      */
     public JQuickFieldMeta(String name, String label, JQuickDataType dataType, boolean nullable) {
         setName(name);

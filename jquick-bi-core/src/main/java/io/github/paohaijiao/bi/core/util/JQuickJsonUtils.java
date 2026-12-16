@@ -37,11 +37,14 @@ import java.util.*;
  * <p>转换规则：POJO 按字段树映射，集合与映射按泛型递归转换，枚举按名称转换，日期按
  * Epoch 毫秒转换。接口类型字段无法凭 JSON 还原到具体类，还原时按 null 处理，由调用方装配实现。</p>
  *
+ * <p>解析阶段会保留 JSON 中的 false 字面量，避免底层解析器将 false 与 true 等同处理。</p>
+ *
  * <p>线程安全：全部方法为静态方法，不持有可变共享状态。</p>
  */
 public final class JQuickJsonUtils {
 
     private static final JSONSerializer SERIALIZER = JSONSerializerFactory.getDefaultSerializer();
+    private static final String FALSE_TOKEN = "__JQUICK_BI_JSON_FALSE__";
 
     private JQuickJsonUtils() {
     }
@@ -194,18 +197,21 @@ public final class JQuickJsonUtils {
     }
 
     private static Object parseTree(String json) {
-        if (json.startsWith("{")) {
-            JSONObject object = SERIALIZER.deserialize(json, JSONObject.class);
+        String normalized = maskFalseLiterals(json);
+        if (normalized.startsWith("{")) {
+            JSONObject object = SERIALIZER.deserialize(normalized, JSONObject.class);
             if (object == null) {
                 throw JQuickBIException.of(JQuickErrorCode.CONFIG_INVALID, "JSON 对象解析失败");
             }
+            restoreFalseLiterals(object);
             return object;
         }
-        if (json.startsWith("[")) {
-            JSONArray array = SERIALIZER.deserialize(json, JSONArray.class);
+        if (normalized.startsWith("[")) {
+            JSONArray array = SERIALIZER.deserialize(normalized, JSONArray.class);
             if (array == null) {
                 throw JQuickBIException.of(JQuickErrorCode.CONFIG_INVALID, "JSON 数组解析失败");
             }
+            restoreFalseLiterals(array);
             return array;
         }
         if ("true".equalsIgnoreCase(json) || "false".equalsIgnoreCase(json)) {
@@ -218,6 +224,73 @@ public final class JQuickJsonUtils {
                 return Double.valueOf(json);
             } catch (NumberFormatException ignoredAgain) {
                 return json;
+            }
+        }
+    }
+
+    private static String maskFalseLiterals(String json) {
+        StringBuilder out = new StringBuilder(json.length());
+        boolean inString = false;
+        boolean escaped = false;
+        int index = 0;
+        while (index < json.length()) {
+            char current = json.charAt(index);
+            if (inString) {
+                out.append(current);
+                if (escaped) {
+                    escaped = false;
+                } else if (current == '\\') {
+                    escaped = true;
+                } else if (current == '"') {
+                    inString = false;
+                }
+                index++;
+            } else if (current == '"') {
+                inString = true;
+                out.append(current);
+                index++;
+            } else if (json.startsWith("false", index) && !isTokenPart(json, index, 5)) {
+                out.append('"').append(FALSE_TOKEN).append('"');
+                index += 5;
+            } else {
+                out.append(current);
+                index++;
+            }
+        }
+        return out.toString();
+    }
+
+    private static boolean isTokenPart(String text, int start, int length) {
+        char before = start == 0 ? ' ' : text.charAt(start - 1);
+        char after = start + length >= text.length() ? ' ' : text.charAt(start + length);
+        return isTokenChar(before) || isTokenChar(after);
+    }
+
+    private static boolean isTokenChar(char value) {
+        return Character.isLetterOrDigit(value) || value == '_' || value == '$';
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void restoreFalseLiterals(Object tree) {
+        if (tree instanceof Map<?, ?>) {
+            Map<Object, Object> map = (Map<Object, Object>) tree;
+            for (Map.Entry<Object, Object> entry : map.entrySet()) {
+                Object value = entry.getValue();
+                if (FALSE_TOKEN.equals(value)) {
+                    map.put(entry.getKey(), Boolean.FALSE);
+                } else {
+                    restoreFalseLiterals(value);
+                }
+            }
+        } else if (tree instanceof List<?>) {
+            List<Object> list = (List<Object>) tree;
+            for (int i = 0; i < list.size(); i++) {
+                Object value = list.get(i);
+                if (FALSE_TOKEN.equals(value)) {
+                    list.set(i, Boolean.FALSE);
+                } else {
+                    restoreFalseLiterals(value);
+                }
             }
         }
     }

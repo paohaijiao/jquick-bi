@@ -55,8 +55,7 @@ class JQuickOpsContractTest {
 
         scheduler.unregister("task-1");
         assertEquals(null, scheduler.status("task-1"));
-        assertEquals(JQuickErrorCode.PARAM_INVALID,
-                assertThrows(JQuickBIException.class, () -> scheduler.trigger("missing")).getErrorCode());
+        assertEquals(JQuickErrorCode.PARAM_INVALID, assertThrows(JQuickBIException.class, () -> scheduler.trigger("missing")).getErrorCode());
     }
 
     @Test

@@ -45,10 +45,6 @@ public class JQuickBIDataTable {
     /**
      * 构造数据表。
      *
-     * @param name    表名称，不可为空
-     * @param columns 列定义，不可为 null 且列名唯一
-     * @param rows    数据行，不可为 null 且每行列数与列定义一致
-     * @throws JQuickBIException 参数非法或结构不一致
      */
     public JQuickBIDataTable(String name, List<JQuickBIColumn> columns, List<JQuickBIRow> rows) {
         setName(name);
