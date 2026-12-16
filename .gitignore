@@ -9,6 +9,10 @@
 
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
+.flattened-pom.xml
+**/.flattened-pom.xml
+*.md
+target/
 
 # Package Files #
 *.jar
