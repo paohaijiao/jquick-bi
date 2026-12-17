@@ -1,4 +1,22 @@
 <?xml version="1.0"?>
+<!--
+  Copyright (C) 2026 paohaijiao
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
          xmlns="http://maven.apache.org/POM/4.0.0">
@@ -18,13 +36,20 @@
         <module>jquick-bi-ast</module>
         <module>jquick-bi-interact</module>
         <module>jquick-bi-designer</module>
+        <module>jquick-bi-integration</module>
     </modules>
     <properties>
        <javelin.version>2.9.0</javelin.version>
        <jquick.json.version>1.6.0</jquick.json.version>
+       <jquick.java.version>2.6.0</jquick.java.version>
+       <jquick.xmlproxy.version>1.8.0</jquick.xmlproxy.version>
+       <jquick.banner.version>1.6.0</jquick.banner.version>
+       <jquick.transform.function.version>1.5.0</jquick.transform.function.version>
+       <antlr.version>4.13.2</antlr.version>
        <jquick.connector.version>2.1.0</jquick.connector.version>
        <jquick.pdf.version>4.0.0</jquick.pdf.version>
        <h2.version>2.2.224</h2.version>
+       <lombok.version>1.18.30</lombok.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -73,6 +98,31 @@
             </dependency>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-java</artifactId>
+                <version>${jquick.java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-xmlProxy</artifactId>
+                <version>${jquick.xmlproxy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-banner</artifactId>
+                <version>${jquick.banner.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-transform-function</artifactId>
+                <version>${jquick.transform.function.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-runtime</artifactId>
+                <version>${antlr.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.paohaijiao</groupId>
                 <artifactId>jquick-connector</artifactId>
                 <version>${jquick.connector.version}</version>
             </dependency>
@@ -102,6 +152,11 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>io.github.paohaijiao</groupId>
+                <artifactId>jquick-bi-integration</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.h2database</groupId>
                 <artifactId>h2</artifactId>
                 <version>${h2.version}</version>
@@ -111,6 +166,14 @@
         </dependencies>
 
     </dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
     <url>https://github.com/paohaijiao/jquick-bi</url>
     <developers>
         <developer>
