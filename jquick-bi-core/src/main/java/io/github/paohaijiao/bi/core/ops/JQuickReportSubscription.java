@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
+import lombok.Data;
 /**
  * 报表订阅配置。推送渠道与接收人由服务端调度任务消费。
  *
  * <p>线程安全：接收人清单返回不可修改视图。</p>
  */
+@Data
 public class JQuickReportSubscription {
 
     private String id;
@@ -53,15 +54,6 @@ public class JQuickReportSubscription {
     }
 
     /**
-     * 返回订阅标识。
-     *
-     * @return 订阅标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
      * 设置订阅标识。
      *
      * @param id 订阅标识，不可为空
@@ -74,15 +66,6 @@ public class JQuickReportSubscription {
     }
 
     /**
-     * 返回报表标识。
-     *
-     * @return 报表标识
-     */
-    public String getReportId() {
-        return reportId;
-    }
-
-    /**
      * 设置报表标识。
      *
      * @param reportId 报表标识，不可为空
@@ -92,78 +75,6 @@ public class JQuickReportSubscription {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "报表标识不能为空");
         }
         this.reportId = reportId;
-    }
-
-    /**
-     * 返回订阅主体。
-     *
-     * @return 订阅主体
-     */
-    public String getPrincipal() {
-        return principal;
-    }
-
-    /**
-     * 设置订阅主体。
-     *
-     * @param principal 订阅主体
-     */
-    public void setPrincipal(String principal) {
-        this.principal = principal;
-    }
-
-    /**
-     * 返回推送渠道。
-     *
-     * @return 推送渠道
-     */
-    public String getChannel() {
-        return channel;
-    }
-
-    /**
-     * 设置推送渠道。
-     *
-     * @param channel 推送渠道
-     */
-    public void setChannel(String channel) {
-        this.channel = channel;
-    }
-
-    /**
-     * 返回推送周期表达式。
-     *
-     * @return cron 表达式
-     */
-    public String getCron() {
-        return cron;
-    }
-
-    /**
-     * 设置推送周期表达式。
-     *
-     * @param cron cron 表达式
-     */
-    public void setCron(String cron) {
-        this.cron = cron;
-    }
-
-    /**
-     * 返回订阅是否启用。
-     *
-     * @return 启用返回 true
-     */
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    /**
-     * 设置订阅是否启用。
-     *
-     * @param enabled 是否启用
-     */
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
     }
 
     /**

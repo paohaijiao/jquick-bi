@@ -56,7 +56,7 @@ class JQuickBIRowInheritanceTest {
         JQuickBIRow row = row();
         assertEquals("订单", row.getAs("name", String.class));
         assertEquals(JQuickErrorCode.QUERY_RESULT_MISMATCH,
-                assertThrows(JQuickBIException.class, () -> row.getAs("count", String.class)).getErrorCode());
+        assertThrows(JQuickBIException.class, () -> row.getAs("count", String.class)).getErrorCode());
     }
 
     @Test

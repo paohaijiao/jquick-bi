@@ -22,12 +22,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
 import java.util.*;
-
+import lombok.Data;
 /**
  * 查询请求。
  *
  * <p>线程安全：集合字段返回不可变视图。</p>
  */
+@Data
 public class JQuickQueryRequest {
 
     private String id;
@@ -63,33 +64,6 @@ public class JQuickQueryRequest {
      */
     public static Builder builder() {
         return new Builder();
-    }
-
-    /**
-     * 返回请求标识。
-     *
-     * @return 请求标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置请求标识。
-     *
-     * @param id 请求标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回数据集定义标识。
-     *
-     * @return 数据集定义标识
-     */
-    public String getDataSetDefinitionId() {
-        return dataSetDefinitionId;
     }
 
     /**
@@ -189,15 +163,6 @@ public class JQuickQueryRequest {
     }
 
     /**
-     * 返回页码，从 1 开始。
-     *
-     * @return 页码
-     */
-    public int getPageNo() {
-        return pageNo;
-    }
-
-    /**
      * 设置页码。
      *
      * @param pageNo 页码，从 1 开始
@@ -210,15 +175,6 @@ public class JQuickQueryRequest {
     }
 
     /**
-     * 返回每页条数。
-     *
-     * @return 每页条数
-     */
-    public int getPageSize() {
-        return pageSize;
-    }
-
-    /**
      * 设置每页条数。
      *
      * @param pageSize 每页条数，需大于 0
@@ -228,15 +184,6 @@ public class JQuickQueryRequest {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "每页条数必须大于 0: " + pageSize);
         }
         this.pageSize = pageSize;
-    }
-
-    /**
-     * 返回查询超时预算。
-     *
-     * @return 超时预算，单位毫秒
-     */
-    public long getTimeoutMillis() {
-        return timeoutMillis;
     }
 
     /**

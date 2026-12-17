@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+import lombok.Data;
 /**
  * 画布编辑命令。携带变更前后值、画布版本、操作者与时间戳，可序列化后经交互协议提交。
  *
  * <p>线程安全：值映射返回不可修改视图。</p>
  */
+@Data
 public class JQuickEditCommand {
 
     private String id;
@@ -61,33 +62,6 @@ public class JQuickEditCommand {
     }
 
     /**
-     * 返回命令标识。
-     *
-     * @return 命令标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置命令标识。
-     *
-     * @param id 命令标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回命令类型。
-     *
-     * @return 命令类型
-     */
-    public JQuickEditCommandType getCommandType() {
-        return commandType;
-    }
-
-    /**
      * 设置命令类型。
      *
      * @param commandType 命令类型，不可为 null
@@ -97,15 +71,6 @@ public class JQuickEditCommand {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "编辑命令类型不能为 null");
         }
         this.commandType = commandType;
-    }
-
-    /**
-     * 返回画布标识。
-     *
-     * @return 画布标识
-     */
-    public String getCanvasId() {
-        return canvasId;
     }
 
     /**
@@ -121,15 +86,6 @@ public class JQuickEditCommand {
     }
 
     /**
-     * 返回目标元素标识。
-     *
-     * @return 元素标识
-     */
-    public String getElementId() {
-        return elementId;
-    }
-
-    /**
      * 设置目标元素标识。
      *
      * @param elementId 元素标识，不可为空
@@ -139,33 +95,6 @@ public class JQuickEditCommand {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "目标元素标识不能为空");
         }
         this.elementId = elementId;
-    }
-
-    /**
-     * 返回嵌套目标父元素标识。
-     *
-     * @return 父元素标识，根级放置返回 null
-     */
-    public String getParentId() {
-        return parentId;
-    }
-
-    /**
-     * 设置嵌套目标父元素标识。
-     *
-     * @param parentId 父元素标识
-     */
-    public void setParentId(String parentId) {
-        this.parentId = parentId;
-    }
-
-    /**
-     * 返回排序目标位置。
-     *
-     * @return 目标位置
-     */
-    public int getIndex() {
-        return index;
     }
 
     /**
@@ -223,15 +152,6 @@ public class JQuickEditCommand {
     }
 
     /**
-     * 返回命令携带的画布版本。
-     *
-     * @return 画布版本
-     */
-    public long getCanvasVersion() {
-        return canvasVersion;
-    }
-
-    /**
      * 设置命令携带的画布版本。
      *
      * @param canvasVersion 画布版本，不可为负
@@ -243,39 +163,4 @@ public class JQuickEditCommand {
         this.canvasVersion = canvasVersion;
     }
 
-    /**
-     * 返回操作者标识。
-     *
-     * @return 操作者标识
-     */
-    public String getOperator() {
-        return operator;
-    }
-
-    /**
-     * 设置操作者标识。
-     *
-     * @param operator 操作者标识
-     */
-    public void setOperator(String operator) {
-        this.operator = operator;
-    }
-
-    /**
-     * 返回命令产生时间。
-     *
-     * @return 时间戳，Epoch 毫秒
-     */
-    public long getTimestamp() {
-        return timestamp;
-    }
-
-    /**
-     * 设置命令产生时间。
-     *
-     * @param timestamp 时间戳，Epoch 毫秒
-     */
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
-    }
 }

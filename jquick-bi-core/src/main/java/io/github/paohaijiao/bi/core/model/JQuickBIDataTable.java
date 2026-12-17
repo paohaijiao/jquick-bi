@@ -22,12 +22,14 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
 import java.util.*;
+import lombok.Data;
 
 /**
  * 数据表：列定义与数据行的集合。构造与写入时校验列数、列名唯一性与行结构一致性。
  *
  * <p>线程安全：{@link #immutableView()} 返回不可变视图，供跨模块交付使用。</p>
  */
+@Data
 public class JQuickBIDataTable {
 
     private String name;
@@ -56,15 +58,6 @@ public class JQuickBIDataTable {
             validateRow(row);
         }
         this.rows = new ArrayList<JQuickBIRow>(rows);
-    }
-
-    /**
-     * 返回表名称。
-     *
-     * @return 表名称
-     */
-    public String getName() {
-        return name;
     }
 
     /**

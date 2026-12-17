@@ -20,12 +20,14 @@ package io.github.paohaijiao.bi.core.license;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 /**
  * 元素或属性的授权标识，例如 element.chart.gauge、attr.style.grid。
  *
  * <p>线程安全：实例不可变，可安全共享。</p>
  */
+@Data
 public final class JQuickFeatureKey {
 
     private final String key;
@@ -59,24 +61,6 @@ public final class JQuickFeatureKey {
      */
     public static JQuickFeatureKey of(String key, JQuickFeatureTier tier) {
         return new JQuickFeatureKey(key, tier);
-    }
-
-    /**
-     * 返回标识字符串。
-     *
-     * @return 标识字符串
-     */
-    public String getKey() {
-        return key;
-    }
-
-    /**
-     * 返回功能层级。
-     *
-     * @return 功能层级
-     */
-    public JQuickFeatureTier getTier() {
-        return tier;
     }
 
     /**

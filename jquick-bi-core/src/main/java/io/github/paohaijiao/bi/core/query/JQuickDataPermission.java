@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
+import lombok.Data;
 /**
  * 数据权限条件。由鉴权上下文产出，查询层统一合并；条件为空时按 fail-closed 拒绝返回全量数据。
  *
  * <p>线程安全：集合字段返回不可变视图。</p>
  */
+@Data
 public class JQuickDataPermission {
 
     private String dataSetDefinitionId;
@@ -49,15 +50,6 @@ public class JQuickDataPermission {
     }
 
     /**
-     * 返回数据集定义标识。
-     *
-     * @return 数据集定义标识
-     */
-    public String getDataSetDefinitionId() {
-        return dataSetDefinitionId;
-    }
-
-    /**
      * 设置数据集定义标识。
      *
      * @param dataSetDefinitionId 数据集定义标识，不可为空
@@ -67,24 +59,6 @@ public class JQuickDataPermission {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "数据集定义标识不能为空");
         }
         this.dataSetDefinitionId = dataSetDefinitionId;
-    }
-
-    /**
-     * 返回主体标识。
-     *
-     * @return 主体标识
-     */
-    public String getPrincipalId() {
-        return principalId;
-    }
-
-    /**
-     * 设置主体标识。
-     *
-     * @param principalId 主体标识
-     */
-    public void setPrincipalId(String principalId) {
-        this.principalId = principalId;
     }
 
     /**
@@ -127,24 +101,6 @@ public class JQuickDataPermission {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "脱敏字段清单不能为 null");
         }
         this.maskedColumns = new ArrayList<String>(maskedColumns);
-    }
-
-    /**
-     * 返回条件缺失时是否拒绝查询。
-     *
-     * @return 拒绝返回 true
-     */
-    public boolean isFailClosed() {
-        return failClosed;
-    }
-
-    /**
-     * 设置条件缺失时的处理策略。
-     *
-     * @param failClosed 为 true 时条件缺失即拒绝查询
-     */
-    public void setFailClosed(boolean failClosed) {
-        this.failClosed = failClosed;
     }
 
     /**

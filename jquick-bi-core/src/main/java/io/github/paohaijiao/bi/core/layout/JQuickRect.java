@@ -20,12 +20,13 @@ package io.github.paohaijiao.bi.core.layout;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
+import lombok.Data;
 /**
  * 布局矩形。宽度与高度必须为正数，边界判断使用左闭右开区间。
  *
  * <p>线程安全：实例字段可变由调用方约束；作为返回值时可安全读取。</p>
  */
+@Data
 public class JQuickRect {
 
     private int x;
@@ -56,51 +57,6 @@ public class JQuickRect {
     }
 
     /**
-     * 返回横坐标。
-     *
-     * @return 横坐标
-     */
-    public int getX() {
-        return x;
-    }
-
-    /**
-     * 设置横坐标。
-     *
-     * @param x 横坐标
-     */
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    /**
-     * 返回纵坐标。
-     *
-     * @return 纵坐标
-     */
-    public int getY() {
-        return y;
-    }
-
-    /**
-     * 设置纵坐标。
-     *
-     * @param y 纵坐标
-     */
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    /**
-     * 返回宽度。
-     *
-     * @return 宽度
-     */
-    public int getWidth() {
-        return width;
-    }
-
-    /**
      * 设置宽度。
      *
      * @param width 宽度，需大于 0
@@ -110,15 +66,6 @@ public class JQuickRect {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "矩形宽度必须大于 0: " + width);
         }
         this.width = width;
-    }
-
-    /**
-     * 返回高度。
-     *
-     * @return 高度
-     */
-    public int getHeight() {
-        return height;
     }
 
     /**

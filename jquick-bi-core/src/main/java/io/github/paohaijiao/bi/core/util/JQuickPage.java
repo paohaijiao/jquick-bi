@@ -24,6 +24,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import lombok.Data;
 
 /**
  * 统一分页对象。页码从 1 开始，总页数为只读计算值。
@@ -32,6 +33,7 @@ import java.util.List;
  *
  * @param <T> 记录类型
  */
+@Data
 public class JQuickPage<T> {
 
     private int pageNo;
@@ -77,15 +79,6 @@ public class JQuickPage<T> {
     }
 
     /**
-     * 返回页码。
-     *
-     * @return 页码
-     */
-    public int getPageNo() {
-        return pageNo;
-    }
-
-    /**
      * 设置页码。
      *
      * @param pageNo 页码，从 1 开始
@@ -98,15 +91,6 @@ public class JQuickPage<T> {
     }
 
     /**
-     * 返回每页条数。
-     *
-     * @return 每页条数
-     */
-    public int getPageSize() {
-        return pageSize;
-    }
-
-    /**
      * 设置每页条数。
      *
      * @param pageSize 每页条数，需大于 0
@@ -116,15 +100,6 @@ public class JQuickPage<T> {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "每页条数必须大于 0: " + pageSize);
         }
         this.pageSize = pageSize;
-    }
-
-    /**
-     * 返回总记录数。
-     *
-     * @return 总记录数
-     */
-    public long getTotal() {
-        return total;
     }
 
     /**

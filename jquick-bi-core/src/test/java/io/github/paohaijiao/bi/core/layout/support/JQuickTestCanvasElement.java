@@ -26,10 +26,12 @@ import io.github.paohaijiao.bi.core.render.JQuickStyleDeclaration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import lombok.Data;
 
 /**
  * 画布元素测试实现。
  */
+@Data
 public class JQuickTestCanvasElement implements JQuickCanvasElement {
 
     private String id;
@@ -135,27 +137,9 @@ public class JQuickTestCanvasElement implements JQuickCanvasElement {
         return visible;
     }
 
-    /**
-     * 设置可见性。
-     *
-     * @param visible 可见性
-     */
-    public void setVisible(boolean visible) {
-        this.visible = visible;
-    }
-
     @Override
     public boolean isLocked() {
         return locked;
-    }
-
-    /**
-     * 设置锁定状态。
-     *
-     * @param locked 锁定状态
-     */
-    public void setLocked(boolean locked) {
-        this.locked = locked;
     }
 
     @Override
@@ -163,41 +147,14 @@ public class JQuickTestCanvasElement implements JQuickCanvasElement {
         return parentId;
     }
 
-    /**
-     * 设置父元素标识。
-     *
-     * @param parentId 父元素标识
-     */
-    public void setParentId(String parentId) {
-        this.parentId = parentId;
-    }
-
     @Override
     public JQuickBinding getBinding() {
         return binding;
     }
 
-    /**
-     * 设置数据绑定。
-     *
-     * @param binding 数据绑定
-     */
-    public void setBinding(JQuickBinding binding) {
-        this.binding = binding;
-    }
-
     @Override
     public JQuickStyleDeclaration getStyle() {
         return style;
-    }
-
-    /**
-     * 设置样式声明。
-     *
-     * @param style 样式声明
-     */
-    public void setStyle(JQuickStyleDeclaration style) {
-        this.style = style;
     }
 
     @Override

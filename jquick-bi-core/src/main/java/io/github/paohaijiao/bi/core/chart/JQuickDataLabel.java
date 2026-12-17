@@ -17,12 +17,13 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.chart;
-
+import lombok.Data;
 /**
  * 图表数据标签配置。
  *
  * <p>线程安全：构造完成后只读。</p>
  */
+@Data
 public class JQuickDataLabel {
 
     private boolean visible;
@@ -37,57 +38,4 @@ public class JQuickDataLabel {
     public JQuickDataLabel() {
     }
 
-    /**
-     * 返回数据标签是否可见。
-     *
-     * @return 可见返回 true
-     */
-    public boolean isVisible() {
-        return visible;
-    }
-
-    /**
-     * 设置数据标签是否可见。
-     *
-     * @param visible 是否可见
-     */
-    public void setVisible(boolean visible) {
-        this.visible = visible;
-    }
-
-    /**
-     * 返回标签位置。
-     *
-     * @return 标签位置
-     */
-    public String getPosition() {
-        return position;
-    }
-
-    /**
-     * 设置标签位置。
-     *
-     * @param position 标签位置
-     */
-    public void setPosition(String position) {
-        this.position = position;
-    }
-
-    /**
-     * 返回标签格式。
-     *
-     * @return 标签格式
-     */
-    public String getFormat() {
-        return format;
-    }
-
-    /**
-     * 设置标签格式。
-     *
-     * @param format 标签格式
-     */
-    public void setFormat(String format) {
-        this.format = format;
-    }
 }

@@ -20,12 +20,13 @@ package io.github.paohaijiao.bi.core.model;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
+import lombok.Data;
 /**
  * 字段元数据。语义层、查询层、画布绑定与图表渲染共用该描述。
  *
  * <p>线程安全：实例字段可变，发布到共享集合前由调用方完成构造；字段值本身为不可变标量。</p>
  */
+@Data
 public class JQuickFieldMeta {
 
     private String name;
@@ -61,15 +62,6 @@ public class JQuickFieldMeta {
     }
 
     /**
-     * 返回字段标识。
-     *
-     * @return 字段标识
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
      * 设置字段标识。
      *
      * @param name 字段标识，不可为空
@@ -82,33 +74,6 @@ public class JQuickFieldMeta {
     }
 
     /**
-     * 返回展示名称。
-     *
-     * @return 展示名称
-     */
-    public String getLabel() {
-        return label;
-    }
-
-    /**
-     * 设置展示名称。
-     *
-     * @param label 展示名称
-     */
-    public void setLabel(String label) {
-        this.label = label;
-    }
-
-    /**
-     * 返回数据类型。
-     *
-     * @return 数据类型
-     */
-    public JQuickDataType getDataType() {
-        return dataType;
-    }
-
-    /**
      * 设置数据类型。
      *
      * @param dataType 数据类型，不可为 null
@@ -118,24 +83,6 @@ public class JQuickFieldMeta {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "字段数据类型不能为 null");
         }
         this.dataType = dataType;
-    }
-
-    /**
-     * 返回是否允许空值。
-     *
-     * @return 允许空值返回 true
-     */
-    public boolean isNullable() {
-        return nullable;
-    }
-
-    /**
-     * 设置是否允许空值。
-     *
-     * @param nullable 是否允许空值
-     */
-    public void setNullable(boolean nullable) {
-        this.nullable = nullable;
     }
 
     @Override

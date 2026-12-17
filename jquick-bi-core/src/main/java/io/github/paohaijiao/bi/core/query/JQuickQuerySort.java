@@ -20,12 +20,13 @@ package io.github.paohaijiao.bi.core.query;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
+import lombok.Data;
 /**
  * 逻辑查询排序条件。
  *
  * <p>线程安全：构造完成后字段只读。</p>
  */
+@Data
 public class JQuickQuerySort {
 
     private String field;
@@ -51,15 +52,6 @@ public class JQuickQuerySort {
     }
 
     /**
-     * 返回字段名。
-     *
-     * @return 字段名
-     */
-    public String getField() {
-        return field;
-    }
-
-    /**
      * 设置字段名。
      *
      * @param field 字段名，不可为空
@@ -71,21 +63,4 @@ public class JQuickQuerySort {
         this.field = field;
     }
 
-    /**
-     * 返回是否升序。
-     *
-     * @return 升序返回 true
-     */
-    public boolean isAscending() {
-        return ascending;
-    }
-
-    /**
-     * 设置是否升序。
-     *
-     * @param ascending 是否升序
-     */
-    public void setAscending(boolean ascending) {
-        this.ascending = ascending;
-    }
 }

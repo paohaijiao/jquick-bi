@@ -22,12 +22,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
 import java.util.*;
-
+import lombok.Data;
 /**
  * 图表模型。
  *
  * <p>线程安全：子对象清单返回不可变视图。</p>
  */
+@Data
 public class JQuickChart {
 
     private String id;
@@ -61,51 +62,6 @@ public class JQuickChart {
     }
 
     /**
-     * 返回图表标识。
-     *
-     * @return 图表标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置图表标识。
-     *
-     * @param id 图表标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回图表标题。
-     *
-     * @return 图表标题
-     */
-    public String getTitle() {
-        return title;
-    }
-
-    /**
-     * 设置图表标题。
-     *
-     * @param title 图表标题
-     */
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    /**
-     * 返回图表类型。
-     *
-     * @return 图表类型
-     */
-    public JQuickChartType getType() {
-        return type;
-    }
-
-    /**
      * 设置图表类型。
      *
      * @param type 图表类型，不可为 null
@@ -115,15 +71,6 @@ public class JQuickChart {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "图表类型不能为 null");
         }
         this.type = type;
-    }
-
-    /**
-     * 返回渲染宽度。
-     *
-     * @return 渲染宽度
-     */
-    public int getWidth() {
-        return width;
     }
 
     /**
@@ -139,15 +86,6 @@ public class JQuickChart {
     }
 
     /**
-     * 返回渲染高度。
-     *
-     * @return 渲染高度
-     */
-    public int getHeight() {
-        return height;
-    }
-
-    /**
      * 设置渲染高度。
      *
      * @param height 渲染高度，需大于 0
@@ -157,24 +95,6 @@ public class JQuickChart {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "图表高度必须大于 0");
         }
         this.height = height;
-    }
-
-    /**
-     * 返回主题引用。
-     *
-     * @return 主题引用
-     */
-    public String getTheme() {
-        return theme;
-    }
-
-    /**
-     * 设置主题引用。
-     *
-     * @param theme 主题引用
-     */
-    public void setTheme(String theme) {
-        this.theme = theme;
     }
 
     /**
@@ -217,60 +137,6 @@ public class JQuickChart {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "数据序列清单不能为 null");
         }
         this.series = new ArrayList<JQuickSeries>(series);
-    }
-
-    /**
-     * 返回图例配置。
-     *
-     * @return 图例配置
-     */
-    public JQuickLegend getLegend() {
-        return legend;
-    }
-
-    /**
-     * 设置图例配置。
-     *
-     * @param legend 图例配置
-     */
-    public void setLegend(JQuickLegend legend) {
-        this.legend = legend;
-    }
-
-    /**
-     * 返回提示框配置。
-     *
-     * @return 提示框配置
-     */
-    public JQuickTooltip getTooltip() {
-        return tooltip;
-    }
-
-    /**
-     * 设置提示框配置。
-     *
-     * @param tooltip 提示框配置
-     */
-    public void setTooltip(JQuickTooltip tooltip) {
-        this.tooltip = tooltip;
-    }
-
-    /**
-     * 返回数据标签配置。
-     *
-     * @return 数据标签配置
-     */
-    public JQuickDataLabel getDataLabel() {
-        return dataLabel;
-    }
-
-    /**
-     * 设置数据标签配置。
-     *
-     * @param dataLabel 数据标签配置
-     */
-    public void setDataLabel(JQuickDataLabel dataLabel) {
-        this.dataLabel = dataLabel;
     }
 
     /**

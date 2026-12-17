@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+import lombok.Data;
 /**
  * 调度任务定义。执行体通过处理器标识引用，由调度 SPI 解析执行。
  *
  * <p>线程安全：参数映射返回不可修改视图。</p>
  */
+@Data
 public class JQuickScheduledTask {
 
     private String id;
@@ -55,15 +56,6 @@ public class JQuickScheduledTask {
     }
 
     /**
-     * 返回任务标识。
-     *
-     * @return 任务标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
      * 设置任务标识。
      *
      * @param id 任务标识，不可为空
@@ -76,33 +68,6 @@ public class JQuickScheduledTask {
     }
 
     /**
-     * 返回任务名称。
-     *
-     * @return 任务名称
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 设置任务名称。
-     *
-     * @param name 任务名称
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * 返回 cron 表达式。
-     *
-     * @return cron 表达式
-     */
-    public String getCron() {
-        return cron;
-    }
-
-    /**
      * 设置 cron 表达式。
      *
      * @param cron cron 表达式，不可为空
@@ -112,15 +77,6 @@ public class JQuickScheduledTask {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "cron 表达式不能为空");
         }
         this.cron = cron;
-    }
-
-    /**
-     * 返回执行体标识。
-     *
-     * @return 执行体标识
-     */
-    public String getHandlerKey() {
-        return handlerKey;
     }
 
     /**
@@ -157,15 +113,6 @@ public class JQuickScheduledTask {
     }
 
     /**
-     * 返回任务状态。
-     *
-     * @return 任务状态
-     */
-    public JQuickTaskStatus getStatus() {
-        return status;
-    }
-
-    /**
      * 设置任务状态。
      *
      * @param status 任务状态，不可为 null
@@ -177,39 +124,4 @@ public class JQuickScheduledTask {
         this.status = status;
     }
 
-    /**
-     * 返回上次执行时间。
-     *
-     * @return 上次执行时间，Epoch 毫秒
-     */
-    public long getLastRunAt() {
-        return lastRunAt;
-    }
-
-    /**
-     * 设置上次执行时间。
-     *
-     * @param lastRunAt 上次执行时间
-     */
-    public void setLastRunAt(long lastRunAt) {
-        this.lastRunAt = lastRunAt;
-    }
-
-    /**
-     * 返回下次执行时间。
-     *
-     * @return 下次执行时间，Epoch 毫秒
-     */
-    public long getNextRunAt() {
-        return nextRunAt;
-    }
-
-    /**
-     * 设置下次执行时间。
-     *
-     * @param nextRunAt 下次执行时间
-     */
-    public void setNextRunAt(long nextRunAt) {
-        this.nextRunAt = nextRunAt;
-    }
 }

@@ -32,6 +32,7 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.Data;
 
 /**
  * 查询结果行。
@@ -41,6 +42,7 @@ import java.util.Map;
  *
  * <p>线程安全：{@link #immutableCopy()} 返回不可变视图；原始实例由调用方约束并发写入。</p>
  */
+@Data
 public class JQuickBIRow extends com.github.paohaijiao.statement.JQuickRow {
 
     private List<String> columnNames = new ArrayList<String>();
@@ -398,15 +400,6 @@ public class JQuickBIRow extends com.github.paohaijiao.statement.JQuickRow {
         copy.columnNames = Collections.unmodifiableList(new ArrayList<String>(columnNames));
         copy.immutable = true;
         return copy;
-    }
-
-    /**
-     * 返回行是否不可变。
-     *
-     * @return 不可变返回 true
-     */
-    public boolean isImmutable() {
-        return immutable;
     }
 
     @Override

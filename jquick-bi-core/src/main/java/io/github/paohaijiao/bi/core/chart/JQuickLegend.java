@@ -17,12 +17,13 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.chart;
-
+import lombok.Data;
 /**
  * 图表图例配置。
  *
  * <p>线程安全：构造完成后只读。</p>
  */
+@Data
 public class JQuickLegend {
 
     private boolean visible = true;
@@ -37,57 +38,4 @@ public class JQuickLegend {
     public JQuickLegend() {
     }
 
-    /**
-     * 返回图例是否可见。
-     *
-     * @return 可见返回 true
-     */
-    public boolean isVisible() {
-        return visible;
-    }
-
-    /**
-     * 设置图例是否可见。
-     *
-     * @param visible 是否可见
-     */
-    public void setVisible(boolean visible) {
-        this.visible = visible;
-    }
-
-    /**
-     * 返回图例位置。
-     *
-     * @return 图例位置
-     */
-    public String getPosition() {
-        return position;
-    }
-
-    /**
-     * 设置图例位置。
-     *
-     * @param position 图例位置
-     */
-    public void setPosition(String position) {
-        this.position = position;
-    }
-
-    /**
-     * 返回图例排列方向。
-     *
-     * @return 排列方向
-     */
-    public String getOrientation() {
-        return orientation;
-    }
-
-    /**
-     * 设置图例排列方向。
-     *
-     * @param orientation 排列方向
-     */
-    public void setOrientation(String orientation) {
-        this.orientation = orientation;
-    }
 }

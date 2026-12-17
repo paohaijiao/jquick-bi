@@ -17,12 +17,13 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.chart;
-
+import lombok.Data;
 /**
  * 图表提示框配置。
  *
  * <p>线程安全：构造完成后只读。</p>
  */
+@Data
 public class JQuickTooltip {
 
     private boolean visible = true;
@@ -37,57 +38,4 @@ public class JQuickTooltip {
     public JQuickTooltip() {
     }
 
-    /**
-     * 返回提示框是否可见。
-     *
-     * @return 可见返回 true
-     */
-    public boolean isVisible() {
-        return visible;
-    }
-
-    /**
-     * 设置提示框是否可见。
-     *
-     * @param visible 是否可见
-     */
-    public void setVisible(boolean visible) {
-        this.visible = visible;
-    }
-
-    /**
-     * 返回触发方式。
-     *
-     * @return 触发方式
-     */
-    public String getTrigger() {
-        return trigger;
-    }
-
-    /**
-     * 设置触发方式。
-     *
-     * @param trigger 触发方式
-     */
-    public void setTrigger(String trigger) {
-        this.trigger = trigger;
-    }
-
-    /**
-     * 返回提示内容格式。
-     *
-     * @return 内容格式
-     */
-    public String getFormat() {
-        return format;
-    }
-
-    /**
-     * 设置提示内容格式。
-     *
-     * @param format 内容格式
-     */
-    public void setFormat(String format) {
-        this.format = format;
-    }
 }

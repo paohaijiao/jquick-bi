@@ -24,13 +24,14 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
-
+import lombok.Data;
 /**
  * BI 执行上下文。承载租户、主体、语言、时区、追踪标识、超时预算与授权凭证。
  *
  * <p>线程安全：上下文为一次请求一份，构建完成后不再修改；若需传递变量，使用
  * {@link #withVariable(String, Object)} 生成副本。查询变量与授权判定均从同一上下文取值。</p>
  */
+@Data
 public class JQuickBIContext {
 
     private String tenantId;
@@ -85,123 +86,6 @@ public class JQuickBIContext {
     }
 
     /**
-     * 返回租户标识。
-     *
-     * @return 租户标识
-     */
-    public String getTenantId() {
-        return tenantId;
-    }
-
-    /**
-     * 设置租户标识。
-     *
-     * @param tenantId 租户标识
-     */
-    public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
-    }
-
-    /**
-     * 返回用户标识。
-     *
-     * @return 用户标识
-     */
-    public String getUserId() {
-        return userId;
-    }
-
-    /**
-     * 设置用户标识。
-     *
-     * @param userId 用户标识
-     */
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    /**
-     * 返回用户名称。
-     *
-     * @return 用户名称
-     */
-    public String getUserName() {
-        return userName;
-    }
-
-    /**
-     * 设置用户名称。
-     *
-     * @param userName 用户名称
-     */
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-    /**
-     * 返回语言标签。
-     *
-     * @return 语言标签
-     */
-    public String getLocale() {
-        return locale;
-    }
-
-    /**
-     * 设置语言标签。
-     *
-     * @param locale 语言标签
-     */
-    public void setLocale(String locale) {
-        this.locale = locale;
-    }
-
-    /**
-     * 返回时区标识。
-     *
-     * @return 时区标识
-     */
-    public String getTimeZone() {
-        return timeZone;
-    }
-
-    /**
-     * 设置时区标识。
-     *
-     * @param timeZone 时区标识
-     */
-    public void setTimeZone(String timeZone) {
-        this.timeZone = timeZone;
-    }
-
-    /**
-     * 返回追踪标识。
-     *
-     * @return 追踪标识
-     */
-    public String getTraceId() {
-        return traceId;
-    }
-
-    /**
-     * 设置追踪标识。
-     *
-     * @param traceId 追踪标识
-     */
-    public void setTraceId(String traceId) {
-        this.traceId = traceId;
-    }
-
-    /**
-     * 返回查询超时预算，单位毫秒。
-     *
-     * @return 超时预算
-     */
-    public long getTimeoutMillis() {
-        return timeoutMillis;
-    }
-
-    /**
      * 设置查询超时预算。
      *
      * @param timeoutMillis 超时预算，单位毫秒，需大于 0
@@ -211,42 +95,6 @@ public class JQuickBIContext {
             throw new IllegalArgumentException("超时预算必须大于 0");
         }
         this.timeoutMillis = timeoutMillis;
-    }
-
-    /**
-     * 返回授权主体。
-     *
-     * @return 授权主体，可能为 null
-     */
-    public JQuickPrincipal getPrincipal() {
-        return principal;
-    }
-
-    /**
-     * 设置授权主体。
-     *
-     * @param principal 授权主体
-     */
-    public void setPrincipal(JQuickPrincipal principal) {
-        this.principal = principal;
-    }
-
-    /**
-     * 返回授权凭证引用。凭证值不参与日志输出。
-     *
-     * @return 凭证引用
-     */
-    public String getCredential() {
-        return credential;
-    }
-
-    /**
-     * 设置授权凭证引用。
-     *
-     * @param credential 凭证引用
-     */
-    public void setCredential(String credential) {
-        this.credential = credential;
     }
 
     /**

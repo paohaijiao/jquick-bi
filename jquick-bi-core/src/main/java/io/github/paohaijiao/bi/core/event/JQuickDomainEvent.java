@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+import lombok.Data;
 /**
  * 领域事件。用于画布变更审计、查询执行埋点与上层订阅。
  *
  * <p>线程安全：负载映射返回不可修改视图。</p>
  */
+@Data
 public class JQuickDomainEvent {
 
     private String id;
@@ -53,33 +54,6 @@ public class JQuickDomainEvent {
     }
 
     /**
-     * 返回事件标识。
-     *
-     * @return 事件标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置事件标识。
-     *
-     * @param id 事件标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回事件类型。
-     *
-     * @return 事件类型
-     */
-    public String getEventType() {
-        return eventType;
-    }
-
-    /**
      * 设置事件类型。
      *
      * @param eventType 事件类型，不可为空
@@ -89,78 +63,6 @@ public class JQuickDomainEvent {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "事件类型不能为空");
         }
         this.eventType = eventType;
-    }
-
-    /**
-     * 返回事件来源。
-     *
-     * @return 事件来源
-     */
-    public String getSource() {
-        return source;
-    }
-
-    /**
-     * 设置事件来源。
-     *
-     * @param source 事件来源
-     */
-    public void setSource(String source) {
-        this.source = source;
-    }
-
-    /**
-     * 返回触发主体标识。
-     *
-     * @return 触发主体标识
-     */
-    public String getPrincipalId() {
-        return principalId;
-    }
-
-    /**
-     * 设置触发主体标识。
-     *
-     * @param principalId 触发主体标识
-     */
-    public void setPrincipalId(String principalId) {
-        this.principalId = principalId;
-    }
-
-    /**
-     * 返回追踪标识。
-     *
-     * @return 追踪标识
-     */
-    public String getTraceId() {
-        return traceId;
-    }
-
-    /**
-     * 设置追踪标识。
-     *
-     * @param traceId 追踪标识
-     */
-    public void setTraceId(String traceId) {
-        this.traceId = traceId;
-    }
-
-    /**
-     * 返回事件发生时间。
-     *
-     * @return 时间戳，Epoch 毫秒
-     */
-    public long getTimestamp() {
-        return timestamp;
-    }
-
-    /**
-     * 设置事件发生时间。
-     *
-     * @param timestamp 时间戳
-     */
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
     }
 
     /**

@@ -17,12 +17,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.exception;
+import lombok.Data;
 
 /**
  * 业务异常基类。异常信息始终携带业务错误码与可定位的上下文描述。
  *
  * <p>线程安全：异常对象构造完成后字段不再变更；异常本身不持有共享可变状态。</p>
  */
+@Data
 public class JQuickBIException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
@@ -98,15 +100,6 @@ public class JQuickBIException extends RuntimeException {
     }
 
     /**
-     * 返回业务错误码枚举。
-     *
-     * @return 业务错误码
-     */
-    public JQuickErrorCode getErrorCode() {
-        return errorCode;
-    }
-
-    /**
      * 返回机器可读的错误码字符串。
      *
      * @return 错误码字符串
@@ -115,12 +108,4 @@ public class JQuickBIException extends RuntimeException {
         return errorCode.getCode();
     }
 
-    /**
-     * 返回构造时传入的上下文描述。
-     *
-     * @return 上下文描述，可能为 null
-     */
-    public String getDetail() {
-        return detail;
-    }
 }

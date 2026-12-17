@@ -17,6 +17,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.exception;
+import lombok.Getter;
 
 /**
  * 业务错误码。错误码与展示文案分离，展示文案由调用方按语言环境解析。
@@ -95,8 +96,10 @@ public enum JQuickErrorCode {
 
     I18N_BUNDLE_MISSING("BI-I18N-001", "国际化文案缺失");
 
+    @Getter
     private final String code;
 
+    @Getter
     private final String defaultMessage;
 
     JQuickErrorCode(String code, String defaultMessage) {
@@ -118,24 +121,6 @@ public enum JQuickErrorCode {
             }
         }
         throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "未知错误码: " + code);
-    }
-
-    /**
-     * 返回稳定的机器可读错误码。
-     *
-     * @return 错误码字符串
-     */
-    public String getCode() {
-        return code;
-    }
-
-    /**
-     * 返回该错误码对应的默认诊断描述。
-     *
-     * @return 默认诊断描述
-     */
-    public String getDefaultMessage() {
-        return defaultMessage;
     }
 
     @Override

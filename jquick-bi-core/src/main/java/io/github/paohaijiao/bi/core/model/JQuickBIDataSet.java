@@ -23,12 +23,14 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
 import java.math.BigDecimal;
 import java.util.*;
+import lombok.Data;
 
 /**
  * 数据集：一张或多张数据表的容器。所有模块间的数据交付均使用该类型。
  *
  * <p>线程安全：{@link #immutableView()} 返回不可变视图，可跨线程安全读取。</p>
  */
+@Data
 public class JQuickBIDataSet {
 
     private String name;
@@ -64,15 +66,6 @@ public class JQuickBIDataSet {
     public JQuickBIDataSet(String name, List<JQuickBIDataTable> tables) {
         setName(name);
         setTables(tables);
-    }
-
-    /**
-     * 返回数据集名称。
-     *
-     * @return 数据集名称
-     */
-    public String getName() {
-        return name;
     }
 
     /**

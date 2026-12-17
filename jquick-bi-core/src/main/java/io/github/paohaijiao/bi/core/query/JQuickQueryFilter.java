@@ -20,12 +20,13 @@ package io.github.paohaijiao.bi.core.query;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
+import lombok.Data;
 /**
  * 逻辑查询筛选条件。IN / BETWEEN 操作符的 value 为集合或数组。
  *
  * <p>线程安全：构造完成后字段只读。</p>
  */
+@Data
 public class JQuickQueryFilter {
 
     private String field;
@@ -58,15 +59,6 @@ public class JQuickQueryFilter {
     }
 
     /**
-     * 返回字段名。
-     *
-     * @return 字段名
-     */
-    public String getField() {
-        return field;
-    }
-
-    /**
      * 设置字段名。
      *
      * @param field 字段名，不可为空
@@ -76,15 +68,6 @@ public class JQuickQueryFilter {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "筛选字段名不能为空");
         }
         this.field = field;
-    }
-
-    /**
-     * 返回操作符。
-     *
-     * @return 操作符
-     */
-    public JQuickFilterOperator getOperator() {
-        return operator;
     }
 
     /**
@@ -99,21 +82,4 @@ public class JQuickQueryFilter {
         this.operator = operator;
     }
 
-    /**
-     * 返回条件值。
-     *
-     * @return 条件值
-     */
-    public Object getValue() {
-        return value;
-    }
-
-    /**
-     * 设置条件值。
-     *
-     * @param value 条件值
-     */
-    public void setValue(Object value) {
-        this.value = value;
-    }
 }

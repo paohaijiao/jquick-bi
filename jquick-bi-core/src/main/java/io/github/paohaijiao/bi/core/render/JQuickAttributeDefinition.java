@@ -21,12 +21,13 @@ package io.github.paohaijiao.bi.core.render;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureKey;
-
+import lombok.Data;
 /**
  * HTML 属性定义。名称、转义策略与授权标识由元素定义方声明。
  *
  * <p>线程安全：实例构造完成后只读。</p>
  */
+@Data
 public class JQuickAttributeDefinition {
 
     private String name;
@@ -60,15 +61,6 @@ public class JQuickAttributeDefinition {
     }
 
     /**
-     * 返回属性名称。
-     *
-     * @return 属性名称
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
      * 设置属性名称。
      *
      * @param name 属性名称，不可为空
@@ -78,51 +70,6 @@ public class JQuickAttributeDefinition {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "属性名称不能为空");
         }
         this.name = name;
-    }
-
-    /**
-     * 返回属性类型描述。
-     *
-     * @return 属性类型描述
-     */
-    public String getType() {
-        return type;
-    }
-
-    /**
-     * 设置属性类型描述。
-     *
-     * @param type 属性类型描述
-     */
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    /**
-     * 返回是否为布尔属性。
-     *
-     * @return 布尔属性返回 true
-     */
-    public boolean isBooleanAttribute() {
-        return booleanAttribute;
-    }
-
-    /**
-     * 设置是否为布尔属性。
-     *
-     * @param booleanAttribute 是否布尔属性
-     */
-    public void setBooleanAttribute(boolean booleanAttribute) {
-        this.booleanAttribute = booleanAttribute;
-    }
-
-    /**
-     * 返回转义策略。
-     *
-     * @return 转义策略
-     */
-    public JQuickEscapeStrategy getEscapeStrategy() {
-        return escapeStrategy;
     }
 
     /**
@@ -137,39 +84,4 @@ public class JQuickAttributeDefinition {
         this.escapeStrategy = escapeStrategy;
     }
 
-    /**
-     * 返回属性默认值。
-     *
-     * @return 默认值，未声明返回 null
-     */
-    public Object getDefaultValue() {
-        return defaultValue;
-    }
-
-    /**
-     * 设置属性默认值。
-     *
-     * @param defaultValue 默认值
-     */
-    public void setDefaultValue(Object defaultValue) {
-        this.defaultValue = defaultValue;
-    }
-
-    /**
-     * 返回属性授权标识。
-     *
-     * @return 授权标识，免费属性返回 null
-     */
-    public JQuickFeatureKey getFeatureKey() {
-        return featureKey;
-    }
-
-    /**
-     * 设置属性授权标识。
-     *
-     * @param featureKey 授权标识
-     */
-    public void setFeatureKey(JQuickFeatureKey featureKey) {
-        this.featureKey = featureKey;
-    }
 }

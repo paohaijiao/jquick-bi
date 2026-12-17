@@ -20,12 +20,13 @@ package io.github.paohaijiao.bi.core.ops;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
+import lombok.Data;
 /**
  * 看板快照分享令牌。
  *
  * <p>线程安全：构造完成后字段只读。</p>
  */
+@Data
 public class JQuickShareToken {
 
     private String token;
@@ -47,15 +48,6 @@ public class JQuickShareToken {
     }
 
     /**
-     * 返回令牌值。
-     *
-     * @return 令牌值
-     */
-    public String getToken() {
-        return token;
-    }
-
-    /**
      * 设置令牌值。
      *
      * @param token 令牌值，不可为空
@@ -68,15 +60,6 @@ public class JQuickShareToken {
     }
 
     /**
-     * 返回看板标识。
-     *
-     * @return 看板标识
-     */
-    public String getCanvasId() {
-        return canvasId;
-    }
-
-    /**
      * 设置看板标识。
      *
      * @param canvasId 看板标识，不可为空
@@ -86,78 +69,6 @@ public class JQuickShareToken {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "看板标识不能为空");
         }
         this.canvasId = canvasId;
-    }
-
-    /**
-     * 返回签发主体。
-     *
-     * @return 签发主体
-     */
-    public String getPrincipal() {
-        return principal;
-    }
-
-    /**
-     * 设置签发主体。
-     *
-     * @param principal 签发主体
-     */
-    public void setPrincipal(String principal) {
-        this.principal = principal;
-    }
-
-    /**
-     * 返回签发时间。
-     *
-     * @return 签发时间，Epoch 毫秒
-     */
-    public long getCreatedAt() {
-        return createdAt;
-    }
-
-    /**
-     * 设置签发时间。
-     *
-     * @param createdAt 签发时间
-     */
-    public void setCreatedAt(long createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    /**
-     * 返回过期时间。
-     *
-     * @return 过期时间，Epoch 毫秒
-     */
-    public long getExpiresAt() {
-        return expiresAt;
-    }
-
-    /**
-     * 设置过期时间。
-     *
-     * @param expiresAt 过期时间
-     */
-    public void setExpiresAt(long expiresAt) {
-        this.expiresAt = expiresAt;
-    }
-
-    /**
-     * 返回是否已撤销。
-     *
-     * @return 已撤销返回 true
-     */
-    public boolean isRevoked() {
-        return revoked;
-    }
-
-    /**
-     * 设置是否已撤销。
-     *
-     * @param revoked 是否撤销
-     */
-    public void setRevoked(boolean revoked) {
-        this.revoked = revoked;
     }
 
     /**

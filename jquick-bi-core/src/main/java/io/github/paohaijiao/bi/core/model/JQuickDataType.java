@@ -20,6 +20,7 @@ package io.github.paohaijiao.bi.core.model;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Getter;
 
 /**
  * 跨模块统一的数据类型。查询层按 {@link #getTypeName()} 映射目标字段类型。
@@ -48,6 +49,7 @@ public enum JQuickDataType {
 
     OBJECT("object");
 
+    @Getter
     private final String typeName;
 
     JQuickDataType(String typeName) {
@@ -89,12 +91,4 @@ public enum JQuickDataType {
         throw JQuickBIException.of(JQuickErrorCode.PARAM_INVALID, "不支持的数据类型: " + name);
     }
 
-    /**
-     * 返回稳定的类型名称，供查询与连接器映射使用。
-     *
-     * @return 类型名称
-     */
-    public String getTypeName() {
-        return typeName;
-    }
 }

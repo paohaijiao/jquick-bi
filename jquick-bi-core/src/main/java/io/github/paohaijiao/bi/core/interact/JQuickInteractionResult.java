@@ -23,12 +23,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
 
 import java.util.*;
-
+import lombok.Data;
 /**
  * 交互处理结果。局部刷新返回 AST 节点片段，重定向与状态更新返回对应描述。
  *
  * <p>线程安全：节点与状态映射返回不可修改视图。</p>
  */
+@Data
 public class JQuickInteractionResult {
 
     private String id;
@@ -49,33 +50,6 @@ public class JQuickInteractionResult {
      * 供序列化框架使用的无参构造方法。
      */
     public JQuickInteractionResult() {
-    }
-
-    /**
-     * 返回处理结果标识。
-     *
-     * @return 结果标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置处理结果标识。
-     *
-     * @param id 结果标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回处理结果状态。
-     *
-     * @return 状态
-     */
-    public JQuickInteractionStatus getStatus() {
-        return status;
     }
 
     /**
@@ -112,24 +86,6 @@ public class JQuickInteractionResult {
     }
 
     /**
-     * 返回重定向地址。
-     *
-     * @return 重定向地址
-     */
-    public String getRedirectUrl() {
-        return redirectUrl;
-    }
-
-    /**
-     * 设置重定向地址。
-     *
-     * @param redirectUrl 重定向地址
-     */
-    public void setRedirectUrl(String redirectUrl) {
-        this.redirectUrl = redirectUrl;
-    }
-
-    /**
      * 返回状态更新的不可修改视图。
      *
      * @return 状态更新映射
@@ -150,39 +106,4 @@ public class JQuickInteractionResult {
         this.stateUpdates = new LinkedHashMap<String, Object>(stateUpdates);
     }
 
-    /**
-     * 返回可定位的结果描述。
-     *
-     * @return 结果描述
-     */
-    public String getMessage() {
-        return message;
-    }
-
-    /**
-     * 设置结果描述。
-     *
-     * @param message 结果描述
-     */
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    /**
-     * 返回追踪标识。
-     *
-     * @return 追踪标识
-     */
-    public String getTraceId() {
-        return traceId;
-    }
-
-    /**
-     * 设置追踪标识。
-     *
-     * @param traceId 追踪标识
-     */
-    public void setTraceId(String traceId) {
-        this.traceId = traceId;
-    }
 }

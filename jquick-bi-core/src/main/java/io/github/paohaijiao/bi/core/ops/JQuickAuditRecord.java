@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+import lombok.Data;
 /**
  * 审计记录。仅保存必要字段，不保存授权凭证、密码与完整查询字符串。
  *
  * <p>线程安全：详情映射返回不可修改视图。</p>
  */
+@Data
 public class JQuickAuditRecord {
 
     private String id;
@@ -55,51 +56,6 @@ public class JQuickAuditRecord {
     }
 
     /**
-     * 返回审计记录标识。
-     *
-     * @return 记录标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
-     * 设置审计记录标识。
-     *
-     * @param id 记录标识
-     */
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    /**
-     * 返回操作主体。
-     *
-     * @return 操作主体
-     */
-    public String getPrincipal() {
-        return principal;
-    }
-
-    /**
-     * 设置操作主体。
-     *
-     * @param principal 操作主体
-     */
-    public void setPrincipal(String principal) {
-        this.principal = principal;
-    }
-
-    /**
-     * 返回操作动作。
-     *
-     * @return 操作动作
-     */
-    public String getAction() {
-        return action;
-    }
-
-    /**
      * 设置操作动作。
      *
      * @param action 操作动作，不可为空
@@ -109,78 +65,6 @@ public class JQuickAuditRecord {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "审计动作不能为空");
         }
         this.action = action;
-    }
-
-    /**
-     * 返回操作对象。
-     *
-     * @return 操作对象
-     */
-    public String getObject() {
-        return object;
-    }
-
-    /**
-     * 设置操作对象。
-     *
-     * @param object 操作对象
-     */
-    public void setObject(String object) {
-        this.object = object;
-    }
-
-    /**
-     * 返回操作结果。
-     *
-     * @return 操作结果
-     */
-    public String getResult() {
-        return result;
-    }
-
-    /**
-     * 设置操作结果。
-     *
-     * @param result 操作结果
-     */
-    public void setResult(String result) {
-        this.result = result;
-    }
-
-    /**
-     * 返回操作时间。
-     *
-     * @return 操作时间，Epoch 毫秒
-     */
-    public long getTimestamp() {
-        return timestamp;
-    }
-
-    /**
-     * 设置操作时间。
-     *
-     * @param timestamp 操作时间
-     */
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
-    }
-
-    /**
-     * 返回追踪标识。
-     *
-     * @return 追踪标识
-     */
-    public String getTraceId() {
-        return traceId;
-    }
-
-    /**
-     * 设置追踪标识。
-     *
-     * @param traceId 追踪标识
-     */
-    public void setTraceId(String traceId) {
-        this.traceId = traceId;
     }
 
     /**

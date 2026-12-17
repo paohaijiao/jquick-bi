@@ -28,10 +28,12 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import lombok.Data;
 
 /**
  * 画布测试实现，用于验证布局策略与渲染编排。
  */
+@Data
 public class JQuickTestCanvas implements JQuickCanvas {
 
     private String id;
@@ -85,27 +87,9 @@ public class JQuickTestCanvas implements JQuickCanvas {
         return background;
     }
 
-    /**
-     * 设置背景描述。
-     *
-     * @param background 背景描述
-     */
-    public void setBackground(String background) {
-        this.background = background;
-    }
-
     @Override
     public String getThemeRef() {
         return themeRef;
-    }
-
-    /**
-     * 设置主题引用。
-     *
-     * @param themeRef 主题引用
-     */
-    public void setThemeRef(String themeRef) {
-        this.themeRef = themeRef;
     }
 
     @Override
@@ -118,27 +102,9 @@ public class JQuickTestCanvas implements JQuickCanvas {
         return publishStatus;
     }
 
-    /**
-     * 设置发布状态。
-     *
-     * @param publishStatus 发布状态
-     */
-    public void setPublishStatus(JQuickPublishStatus publishStatus) {
-        this.publishStatus = publishStatus;
-    }
-
     @Override
     public long getPublishedAt() {
         return publishedAt;
-    }
-
-    /**
-     * 设置发布时间。
-     *
-     * @param publishedAt 发布时间
-     */
-    public void setPublishedAt(long publishedAt) {
-        this.publishedAt = publishedAt;
     }
 
     @Override

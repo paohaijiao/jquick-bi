@@ -24,12 +24,13 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+import lombok.Data;
 /**
  * 数据源配置。凭据不明文保存，此处仅记录外部配置的引用标识。
  *
  * <p>线程安全：连接参数返回不可修改视图。</p>
  */
+@Data
 public class JQuickDataSourceConfig {
 
     private String id;
@@ -55,15 +56,6 @@ public class JQuickDataSourceConfig {
     }
 
     /**
-     * 返回数据源标识。
-     *
-     * @return 数据源标识
-     */
-    public String getId() {
-        return id;
-    }
-
-    /**
      * 设置数据源标识。
      *
      * @param id 数据源标识，不可为空
@@ -76,33 +68,6 @@ public class JQuickDataSourceConfig {
     }
 
     /**
-     * 返回数据源名称。
-     *
-     * @return 数据源名称
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 设置数据源名称。
-     *
-     * @param name 数据源名称
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * 返回数据源大类。
-     *
-     * @return 数据源大类
-     */
-    public JQuickDataSourceType getType() {
-        return type;
-    }
-
-    /**
      * 设置数据源大类。
      *
      * @param type 数据源大类，不可为 null
@@ -112,24 +77,6 @@ public class JQuickDataSourceConfig {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "数据源类型不能为 null");
         }
         this.type = type;
-    }
-
-    /**
-     * 返回连接器子类型，例如 MySQL、CSV、REST。
-     *
-     * @return 连接器子类型
-     */
-    public String getSubType() {
-        return subType;
-    }
-
-    /**
-     * 设置连接器子类型。
-     *
-     * @param subType 连接器子类型
-     */
-    public void setSubType(String subType) {
-        this.subType = subType;
     }
 
     /**
@@ -153,57 +100,4 @@ public class JQuickDataSourceConfig {
         this.connectionParams = new LinkedHashMap<String, Object>(connectionParams);
     }
 
-    /**
-     * 返回凭据引用标识。
-     *
-     * @return 凭据引用标识
-     */
-    public String getCredentialRef() {
-        return credentialRef;
-    }
-
-    /**
-     * 设置凭据引用标识。
-     *
-     * @param credentialRef 凭据引用标识
-     */
-    public void setCredentialRef(String credentialRef) {
-        this.credentialRef = credentialRef;
-    }
-
-    /**
-     * 返回是否启用查询缓存。
-     *
-     * @return 启用缓存返回 true
-     */
-    public boolean isCacheEnabled() {
-        return cacheEnabled;
-    }
-
-    /**
-     * 设置是否启用查询缓存。
-     *
-     * @param cacheEnabled 是否启用缓存
-     */
-    public void setCacheEnabled(boolean cacheEnabled) {
-        this.cacheEnabled = cacheEnabled;
-    }
-
-    /**
-     * 返回数据源是否启用。
-     *
-     * @return 启用返回 true
-     */
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    /**
-     * 设置数据源是否启用。
-     *
-     * @param enabled 是否启用
-     */
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
 }

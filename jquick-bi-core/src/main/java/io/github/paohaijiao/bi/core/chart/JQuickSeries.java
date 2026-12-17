@@ -21,12 +21,13 @@ package io.github.paohaijiao.bi.core.chart;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
+import lombok.Data;
 /**
  * 图表数据序列。序列数据由数据绑定映射得到，不在本类型内计算指标。
  *
  * <p>线程安全：数据清单返回不可变视图。</p>
  */
+@Data
 public class JQuickSeries {
 
     private String name;
@@ -43,78 +44,6 @@ public class JQuickSeries {
      * 供序列化框架使用的无参构造方法。
      */
     public JQuickSeries() {
-    }
-
-    /**
-     * 返回序列名称。
-     *
-     * @return 序列名称
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 设置序列名称。
-     *
-     * @param name 序列名称
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * 返回序列展示类型。
-     *
-     * @return 展示类型
-     */
-    public String getType() {
-        return type;
-    }
-
-    /**
-     * 设置序列展示类型。
-     *
-     * @param type 展示类型
-     */
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    /**
-     * 返回分组字段值。
-     *
-     * @return 分组字段值
-     */
-    public String getGroup() {
-        return group;
-    }
-
-    /**
-     * 设置分组字段值。
-     *
-     * @param group 分组字段值
-     */
-    public void setGroup(String group) {
-        this.group = group;
-    }
-
-    /**
-     * 返回序列颜色。
-     *
-     * @return 颜色
-     */
-    public String getColor() {
-        return color;
-    }
-
-    /**
-     * 设置序列颜色。
-     *
-     * @param color 颜色
-     */
-    public void setColor(String color) {
-        this.color = color;
     }
 
     /**
