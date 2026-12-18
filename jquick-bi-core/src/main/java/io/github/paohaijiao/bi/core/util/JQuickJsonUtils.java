@@ -34,16 +34,11 @@ import java.util.*;
 /**
  * 基于 jquick-json 的 JSON 封装。提供跨模块统一的序列化入口与可还原的对象树转换。
  *
- * <p>转换规则：POJO 按字段树映射，集合与映射按泛型递归转换，枚举按名称转换，日期按
- * Epoch 毫秒转换。接口类型字段无法凭 JSON 还原到具体类，还原时按 null 处理，由调用方装配实现。</p>
- *
- * <p>解析阶段会保留 JSON 中的 false 字面量，避免底层解析器将 false 与 true 等同处理。</p>
- *
- * <p>线程安全：全部方法为静态方法，不持有可变共享状态。</p>
  */
 public final class JQuickJsonUtils {
 
     private static final JSONSerializer SERIALIZER = JSONSerializerFactory.getDefaultSerializer();
+
     private static final String FALSE_TOKEN = "__JQUICK_BI_JSON_FALSE__";
 
     private JQuickJsonUtils() {

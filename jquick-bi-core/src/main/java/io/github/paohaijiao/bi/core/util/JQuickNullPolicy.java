@@ -24,9 +24,14 @@ package io.github.paohaijiao.bi.core.util;
  * <p>线程安全：枚举常量不可变。</p>
  */
 public enum JQuickNullPolicy {
+
     USE_DEFAULT,
+
     SKIP,
+
     ERROR,
+
     EMPTY_STRING,
+
     ZERO
 }
