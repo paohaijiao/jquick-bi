@@ -37,6 +37,12 @@ public class JQuickChart {
 
     private JQuickChartType type;
 
+    /**
+     * SPI 扩展类型标识。当类型未纳入内置枚举时使用，例如第三方雷达图类型。
+     * 内置类型该字段为空，实际类型由 {@link #type} 决定。
+     */
+    private String typeKey;
+
     private int width;
 
     private int height;
@@ -71,6 +77,30 @@ public class JQuickChart {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "图表类型不能为 null");
         }
         this.type = type;
+    }
+
+    /**
+     * 设置 SPI 扩展类型标识。
+     *
+     * @param typeKey 扩展类型标识，不可为空
+     */
+    public void setTypeKey(String typeKey) {
+        if (typeKey == null || typeKey.trim().isEmpty()) {
+            throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "扩展类型标识不能为空");
+        }
+        this.typeKey = typeKey.trim();
+    }
+
+    /**
+     * 返回有效类型标识：内置类型返回枚举名，扩展类型返回 typeKey。
+     *
+     * @return 类型标识，未设置返回 null
+     */
+    public String getEffectiveType() {
+        if (typeKey != null && !typeKey.trim().isEmpty()) {
+            return typeKey;
+        }
+        return type == null ? null : type.name();
     }
 
     /**

@@ -27,7 +27,7 @@ JQuick BI 的公共类型与能力层。data、semantic、query、server、visua
 
 - 数据承载：`JQuickFieldMeta`、`JQuickBIColumn`、`JQuickBIRow`、`JQuickBIDataTable`、`JQuickBIDataSet`，支持按列名与下标取值、类型安全转换和不可变视图。`JQuickBIRow` 继承 javelin-core 的行实现，复用其类型转换并补充列顺序、下标取值与不可变视图；`JQuickBIDataSet.toStatementDataSet()` 把首表转换为 javelin 数据集以复用分组、排序与聚合能力。
 - 公共模型：画布、布局、语义、查询、交互、编辑命令、运维、鉴权、图表与 HTML AST 的接口和枚举。
-- 表达式抽象：`JQuickExpression`、`JQuickExpressionNode`、`JQuickExpressionParser`、`JQuickEvaluator`，解析与求值由自研表达式引擎实现并注册。
+- 表达式抽象：`JQuickExpression`（源文本持有者）、`JQuickExpressionParser`、`JQuickEvaluator`，求值实现直接接受表达式字符串，由自研表达式引擎解析执行并注册。
 - 上下文：`JQuickBIContext`、`JQuickRequestContext`，贯穿租户、主体、语言、时区、追踪标识与超时预算。
 - SPI：渲染、导出、存储、鉴权、翻译、元素定义、查询执行与缓存、交互处理、调度、审计、授权钩子，均由加载器按优先级装配。
 - 授权判定入口：`JQuickLicenseSupport` 在未注册实现时按保守策略处理，注册多个实现时要求全部放行。

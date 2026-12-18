@@ -122,6 +122,22 @@ public final class JQuickExpressionFunctions {
         return Integer.valueOf(String.valueOf(value).length());
     }
 
+    /**
+     * 计算两个操作数的商。除数为零时返回 null，由求值方转换为业务异常。
+     *
+     * @param dividend 被除数
+     * @param divisor  除数
+     * @return 商，或 null
+     */
+    public BigDecimal div(Object dividend, Object divisor) {
+        BigDecimal left = number(dividend);
+        BigDecimal right = number(divisor);
+        if (left == null || right == null || BigDecimal.ZERO.compareTo(right) == 0) {
+            return null;
+        }
+        return left.divide(right, 8, RoundingMode.HALF_UP);
+    }
+
     private BigDecimal extreme(Object[] values, boolean maximum) {
         if (values == null || values.length == 0) {
             return null;

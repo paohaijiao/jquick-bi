@@ -2,8 +2,8 @@
  * Copyright (C) 2026 paohaijiao
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published
- * by the Free Software Foundation, either version 3 of the License, or
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
  * This program is distributed in the hope that it will be useful,
@@ -19,9 +19,9 @@
 package io.github.paohaijiao.bi.core.expr;
 
 /**
- * 表达式。
+ * 表达式源文本持有者。解析与求值由表达式引擎处理，本契约只保存源文本。
  *
- * <p>线程安全：实现需保证解析完成后语法树只读。</p>
+ * <p>线程安全：实现需保证源文本构造后不再变化。</p>
  */
 public interface JQuickExpression {
 
@@ -33,18 +33,12 @@ public interface JQuickExpression {
     String getSource();
 
     /**
-     * 返回语法树根节点。
-     *
-     * @return 根节点
-     */
-    JQuickExpressionNode getRoot();
-
-    /**
      * 返回表达式是否已完成解析。
      *
-     * @return 已解析返回 true
+     * @return 源文本非空返回 true
      */
     default boolean isParsed() {
-        return getRoot() != null;
+        String source = getSource();
+        return source != null && !source.trim().isEmpty();
     }
 }
