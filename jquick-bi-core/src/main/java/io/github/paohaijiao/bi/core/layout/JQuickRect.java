@@ -30,8 +30,11 @@ import lombok.Data;
 public class JQuickRect {
 
     private int x;
+
     private int y;
+
     private int width;
+
     private int height;
 
     /**
@@ -101,10 +104,7 @@ public class JQuickRect {
         if (other == null) {
             return false;
         }
-        return x < other.x + other.width
-                && other.x < x + width
-                && y < other.y + other.height
-                && other.y < y + height;
+        return x < other.x + other.width && other.x < x + width && y < other.y + other.height && other.y < y + height;
     }
 
     /**

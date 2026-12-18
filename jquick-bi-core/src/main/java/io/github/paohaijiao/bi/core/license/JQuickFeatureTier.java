@@ -21,7 +21,6 @@ package io.github.paohaijiao.bi.core.license;
 /**
  * 功能层级。元素与属性定义方通过层级声明能力边界，放行与否统一由授权 SPI 判定。
  *
- * <p>线程安全：枚举常量不可变。</p>
  */
 public enum JQuickFeatureTier {
 

@@ -105,8 +105,6 @@ public final class JQuickExpressionFunctions {
     /**
      * 返回参数最小值。
      *
-     * @param values 数值参数
-     * @return 最小值，参数非法时返回 null
      */
     public BigDecimal min(Object... values) {
         return extreme(values, false);
@@ -115,8 +113,6 @@ public final class JQuickExpressionFunctions {
     /**
      * 返回字符串长度。
      *
-     * @param value 任意值
-     * @return 字符串长度
      */
     public Integer len(Object value) {
         return Integer.valueOf(String.valueOf(value).length());
@@ -124,10 +120,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 计算两个操作数的商。除数为零时返回 null，由求值方转换为业务异常。
-     *
-     * @param dividend 被除数
-     * @param divisor  除数
-     * @return 商，或 null
      */
     public BigDecimal div(Object dividend, Object divisor) {
         BigDecimal left = number(dividend);

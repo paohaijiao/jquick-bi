@@ -24,16 +24,28 @@ package io.github.paohaijiao.bi.core.query;
  * <p>线程安全：枚举常量不可变。</p>
  */
 public enum JQuickFilterOperator {
+
     EQ,
+
     NE,
+
     GT,
+
     GE,
+
     LT,
+
     LE,
+
     IN,
+
     NOT_IN,
+
     LIKE,
+
     IS_NULL,
+
     NOT_NULL,
+
     BETWEEN
 }

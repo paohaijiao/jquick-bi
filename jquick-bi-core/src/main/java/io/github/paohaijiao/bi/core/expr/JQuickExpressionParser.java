@@ -29,9 +29,6 @@ public interface JQuickExpressionParser {
 
     /**
      * 判断该解析器是否接受给定表达式。
-     *
-     * @param source 表达式源文本
-     * @return 接受返回 true
      */
     default boolean supports(String source) {
         return source != null;
@@ -39,10 +36,6 @@ public interface JQuickExpressionParser {
 
     /**
      * 解析表达式源文本。
-     *
-     * @param source 表达式源文本，不可为空
-     * @return 表达式对象
-     * @throws JQuickBIException 表达式为空或语法非法
      */
     JQuickExpression parse(String source);
 }
