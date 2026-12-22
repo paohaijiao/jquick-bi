@@ -21,7 +21,7 @@ package io.github.paohaijiao.bi.core.license;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.render.JQuickAttributeDefinition;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
-import io.github.paohaijiao.bi.core.spi.JQuickElementDefinition;
+import io.github.paohaijiao.bi.core.spi.element.JQuickElementDefinition;
 
 /**
  * 授权钩子。

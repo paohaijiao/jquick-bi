@@ -22,7 +22,7 @@ import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.spi.JQuickCanvasElementFactory;
+import io.github.paohaijiao.bi.core.spi.element.JQuickCanvasElementFactory;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import io.github.paohaijiao.bi.data.document.JQuickBIElementDocument;
 

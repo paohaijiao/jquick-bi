@@ -16,16 +16,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.spi;
+package io.github.paohaijiao.bi.core.spi.element;
 
-import io.github.paohaijiao.bi.core.render.JQuickHtmlDocument;
+import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
+import io.github.paohaijiao.bi.core.exception.JQuickBIException;
+
+import java.util.Map;
 
 /**
- * HTML 文档工厂。由 AST 层注册实现，服务端通过 SPI 获取页面文档实例。
+ * 画布元素构造 SPI。编辑态只提交元素描述，由画布领域实现构造具体元素。
  *
  * <p>线程安全：实现需无状态或线程安全。</p>
  */
-public interface JQuickHtmlDocumentFactory {
+public interface JQuickCanvasElementFactory {
 
     /**
      * 返回实现标识。
@@ -35,9 +38,11 @@ public interface JQuickHtmlDocumentFactory {
     String getId();
 
     /**
-     * 创建新的空文档实例。
+     * 按描述构造元素。
      *
-     * @return 文档实例
+     * @param spec 元素描述，不可为 null
+     * @return 画布元素
+     * @throws JQuickBIException 描述非法或构造失败
      */
-    JQuickHtmlDocument create();
+    JQuickCanvasElement create(Map<String, Object> spec);
 }

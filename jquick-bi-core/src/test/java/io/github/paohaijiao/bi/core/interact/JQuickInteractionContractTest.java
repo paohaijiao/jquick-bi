@@ -22,7 +22,7 @@ import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
-import io.github.paohaijiao.bi.core.spi.JQuickInteractionHandler;
+import io.github.paohaijiao.bi.core.spi.interact.JQuickInteractionHandler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 

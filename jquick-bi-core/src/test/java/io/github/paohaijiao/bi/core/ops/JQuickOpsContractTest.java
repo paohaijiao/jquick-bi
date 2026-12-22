@@ -21,8 +21,8 @@ package io.github.paohaijiao.bi.core.ops;
 import io.github.paohaijiao.bi.core.event.JQuickDomainEvent;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.spi.JQuickAuditSink;
-import io.github.paohaijiao.bi.core.spi.JQuickScheduler;
+import io.github.paohaijiao.bi.core.spi.infra.JQuickAuditSink;
+import io.github.paohaijiao.bi.core.spi.infra.JQuickScheduler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 

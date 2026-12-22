@@ -26,8 +26,8 @@ import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
 import io.github.paohaijiao.bi.core.model.JQuickDataType;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
 import io.github.paohaijiao.bi.core.model.JQuickBIRow;
-import io.github.paohaijiao.bi.core.spi.JQuickQueryCache;
-import io.github.paohaijiao.bi.core.spi.JQuickQueryExecutor;
+import io.github.paohaijiao.bi.core.spi.query.JQuickQueryCache;
+import io.github.paohaijiao.bi.core.spi.query.JQuickQueryExecutor;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
