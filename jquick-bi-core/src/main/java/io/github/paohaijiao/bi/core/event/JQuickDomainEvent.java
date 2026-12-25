@@ -27,8 +27,6 @@ import java.util.Map;
 import lombok.Data;
 /**
  * 领域事件。用于画布变更审计、查询执行埋点与上层订阅。
- *
- * <p>线程安全：负载映射返回不可修改视图。</p>
  */
 @Data
 public class JQuickDomainEvent {

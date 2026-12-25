@@ -16,7 +16,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.chart;
+package io.github.paohaijiao.bi.core.chart.spi;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -36,29 +36,21 @@ public @interface JQuickSpi {
 
     /**
      * 类型显示名称。
-     *
-     * @return 名称
      */
     String name();
 
     /**
      * 加载顺序，数值越小越优先。
-     *
-     * @return 顺序
      */
     int order() default 0;
 
     /**
      * 字符串类型标识，作为注册与查找的主键。
-     *
-     * @return 类型标识
      */
     String type();
 
     /**
      * 描述信息，仅用于诊断与文档。
-     *
-     * @return 描述
      */
     String description() default "";
 }

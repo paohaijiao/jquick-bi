@@ -27,9 +27,6 @@ import java.util.UUID;
 import lombok.Data;
 /**
  * BI 执行上下文。承载租户、主体、语言、时区、追踪标识、超时预算与授权凭证。
- *
- * <p>线程安全：上下文为一次请求一份，构建完成后不再修改；若需传递变量，使用
- * {@link #withVariable(String, Object)} 生成副本。查询变量与授权判定均从同一上下文取值。</p>
  */
 @Data
 public class JQuickBIContext {

@@ -16,8 +16,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.chart;
+package io.github.paohaijiao.bi.core.chart.spi;
 
+import io.github.paohaijiao.bi.core.chart.JQuickChartType;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
@@ -49,10 +50,6 @@ public final class JQuickChartTypeMeta {
 
     /**
      * 从注解构建元信息。
-     *
-     * @param spi    SPI 注解，不可为 null
-     * @param source 声明该注解的类
-     * @return 元信息
      */
     public static JQuickChartTypeMeta of(JQuickSpi spi, Class<?> source) {
         if (spi == null) {
@@ -68,9 +65,6 @@ public final class JQuickChartTypeMeta {
 
     /**
      * 从内置枚举构建元信息，order 固定为 -1，保证内置类型排在 SPI 扩展之前。
-     *
-     * @param type 内置枚举类型，不可为 null
-     * @return 元信息
      */
     public static JQuickChartTypeMeta ofBuiltin(JQuickChartType type) {
         if (type == null) {

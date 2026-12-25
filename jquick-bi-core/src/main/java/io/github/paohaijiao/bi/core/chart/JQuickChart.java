@@ -18,6 +18,11 @@
  */
 package io.github.paohaijiao.bi.core.chart;
 
+import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
+import io.github.paohaijiao.bi.core.chart.config.JQuickDataLabel;
+import io.github.paohaijiao.bi.core.chart.config.JQuickLegend;
+import io.github.paohaijiao.bi.core.chart.config.JQuickSeries;
+import io.github.paohaijiao.bi.core.chart.config.JQuickTooltip;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
@@ -39,7 +44,6 @@ public class JQuickChart {
 
     /**
      * SPI 扩展类型标识。当类型未纳入内置枚举时使用，例如第三方雷达图类型。
-     * 内置类型该字段为空，实际类型由 {@link #type} 决定。
      */
     private String typeKey;
 

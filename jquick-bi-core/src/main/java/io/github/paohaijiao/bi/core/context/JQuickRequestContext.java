@@ -22,8 +22,6 @@ import java.util.UUID;
 import lombok.Data;
 /**
  * 单次请求上下文。携带请求级追踪信息并引用 BI 执行上下文。
- *
- * <p>线程安全：请求内单线程持有，构建完成后不修改。</p>
  */
 @Data
 public class JQuickRequestContext {

@@ -16,26 +16,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.chart;
+package io.github.paohaijiao.bi.core.chart.config;
 import lombok.Data;
 /**
- * 图表图例配置。
+ * 图表提示框配置。
  *
  * <p>线程安全：构造完成后只读。</p>
  */
 @Data
-public class JQuickLegend {
+public class JQuickTooltip {
 
     private boolean visible = true;
 
-    private String position;
+    private String trigger;
 
-    private String orientation;
+    private String format;
 
     /**
      * 供序列化框架使用的无参构造方法。
      */
-    public JQuickLegend() {
+    public JQuickTooltip() {
     }
 
 }

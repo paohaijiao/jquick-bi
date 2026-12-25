@@ -18,6 +18,8 @@
  */
 package io.github.paohaijiao.bi.core.chart;
 
+import io.github.paohaijiao.bi.core.chart.spi.JQuickChartSpiLoader;
+import io.github.paohaijiao.bi.core.chart.spi.JQuickChartTypeMeta;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 

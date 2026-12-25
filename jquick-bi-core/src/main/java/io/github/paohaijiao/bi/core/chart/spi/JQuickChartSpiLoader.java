@@ -16,7 +16,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.chart;
+package io.github.paohaijiao.bi.core.chart.spi;
 
 import java.io.File;
 import java.io.IOException;

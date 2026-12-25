@@ -23,8 +23,6 @@ import java.math.RoundingMode;
 
 /**
  * 表达式内置函数实现。方法供表达式求值时调用，不直接向业务代码暴露。
- *
- * <p>线程安全：实例无状态，可安全共享。</p>
  */
 public final class JQuickExpressionFunctions {
 
@@ -36,9 +34,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 对布尔语义值取反。无法识别的取值返回 null，由调用方转换为业务异常。
-     *
-     * @param value 待取反的值
-     * @return 取反结果，或 null
      */
     public Boolean not(Object value) {
         Boolean truth = truth(value);
@@ -47,11 +42,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 按条件选择分支。条件语义无法识别时返回 null。
-     *
-     * @param condition 条件值
-     * @param whenTrue  条件为真时的值
-     * @param whenFalse 条件为假时的值
-     * @return 选中的分支值，或 null
      */
     public Object choose(Object condition, Object whenTrue, Object whenFalse) {
         Boolean truth = truth(condition);
@@ -63,9 +53,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 返回数值绝对值。
-     *
-     * @param value 数值
-     * @return 绝对值，参数非法时返回 null
      */
     public BigDecimal abs(Object value) {
         BigDecimal number = number(value);
@@ -74,10 +61,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 按指定小数位四舍五入。
-     *
-     * @param value 数值
-     * @param scale 小数位数
-     * @return 舍入结果，参数非法时返回 null
      */
     public BigDecimal round(Object value, Object scale) {
         BigDecimal number = number(value);
@@ -94,9 +77,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 返回参数最大值。
-     *
-     * @param values 数值参数
-     * @return 最大值，参数非法时返回 null
      */
     public BigDecimal max(Object... values) {
         return extreme(values, true);

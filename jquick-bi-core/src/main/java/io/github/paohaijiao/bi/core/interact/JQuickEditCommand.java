@@ -27,8 +27,6 @@ import java.util.Map;
 import lombok.Data;
 /**
  * 画布编辑命令。携带变更前后值、画布版本、操作者与时间戳，可序列化后经交互协议提交。
- *
- * <p>线程安全：值映射返回不可修改视图。</p>
  */
 @Data
 public class JQuickEditCommand {
@@ -64,8 +62,7 @@ public class JQuickEditCommand {
     /**
      * 设置命令类型。
      *
-     * @param commandType 命令类型，不可为 null
-     */
+     * */
     public void setCommandType(JQuickEditCommandType commandType) {
         if (commandType == null) {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "编辑命令类型不能为 null");
