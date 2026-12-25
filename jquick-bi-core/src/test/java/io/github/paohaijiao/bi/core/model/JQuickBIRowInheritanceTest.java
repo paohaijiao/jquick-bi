@@ -26,15 +26,18 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 行类型继承父类转换能力与下标增强的测试。
  */
 class JQuickBIRowInheritanceTest {
+
+    private static JQuickBIRow row() {
+        return new JQuickBIRow(
+                Arrays.asList("name", "day", "count"),
+                Arrays.<Object>asList("订单", "2026-12-13", 7));
+    }
 
     @Test
     void rowIsAssignableToParentImplementation() {
@@ -56,7 +59,7 @@ class JQuickBIRowInheritanceTest {
         JQuickBIRow row = row();
         assertEquals("订单", row.getAs("name", String.class));
         assertEquals(JQuickErrorCode.QUERY_RESULT_MISMATCH,
-        assertThrows(JQuickBIException.class, () -> row.getAs("count", String.class)).getErrorCode());
+                assertThrows(JQuickBIException.class, () -> row.getAs("count", String.class)).getErrorCode());
     }
 
     @Test
@@ -90,11 +93,5 @@ class JQuickBIRowInheritanceTest {
         assertEquals("name", converted.getColumns().get(0).getName());
         assertEquals(String.class, converted.getColumns().get(0).getType());
         assertEquals("订单", converted.first().getString("name"));
-    }
-
-    private static JQuickBIRow row() {
-        return new JQuickBIRow(
-                Arrays.asList("name", "day", "count"),
-                Arrays.<Object>asList("订单", "2026-12-13", 7));
     }
 }

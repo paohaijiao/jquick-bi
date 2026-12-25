@@ -20,9 +20,9 @@ package io.github.paohaijiao.bi.core.model;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.*;
-import lombok.Data;
 
 /**
  * 数据表：列定义与数据行的集合。构造与写入时校验列数、列名唯一性与行结构一致性。
@@ -46,7 +46,6 @@ public class JQuickBIDataTable {
 
     /**
      * 构造数据表。
-     *
      */
     public JQuickBIDataTable(String name, List<JQuickBIColumn> columns, List<JQuickBIRow> rows) {
         setName(name);

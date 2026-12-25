@@ -18,10 +18,12 @@
  */
 package io.github.paohaijiao.bi.core.chart.config;
 
+import lombok.Data;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
+
 /**
  * 图表数据序列。序列数据由数据绑定映射得到，不在本类型内计算指标。
  *

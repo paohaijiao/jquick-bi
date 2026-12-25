@@ -20,16 +20,12 @@ package io.github.paohaijiao.bi.core.event;
 
 /**
  * 领域事件监听 SPI。经加载器按优先级注册，新增订阅方无需改动事件发布方。
- *
- * <p>线程安全：实现需无状态或线程安全。</p>
+
  */
 public interface JQuickDomainEventListener {
 
     /**
      * 判断是否处理指定事件类型。默认处理全部事件。
-     *
-     * @param eventType 事件类型
-     * @return 处理返回 true
      */
     default boolean supports(String eventType) {
         return eventType != null;
@@ -37,8 +33,6 @@ public interface JQuickDomainEventListener {
 
     /**
      * 处理领域事件。
-     *
-     * @param event 领域事件，不可为 null
      */
     void onEvent(JQuickDomainEvent event);
 }

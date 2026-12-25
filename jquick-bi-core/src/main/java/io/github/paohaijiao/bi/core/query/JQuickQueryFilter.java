@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.query;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 逻辑查询筛选条件。IN / BETWEEN 操作符的 value 为集合或数组。
  *

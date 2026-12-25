@@ -37,10 +37,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 授权默认策略与钩子回调测试。
@@ -113,7 +110,8 @@ class JQuickLicenseContractTest {
 
     @Test
     void defaultHookMethodsAllowAndIgnoreBlockedCallback() {
-        JQuickLicenseHook hook = new JQuickLicenseHook() { };
+        JQuickLicenseHook hook = new JQuickLicenseHook() {
+        };
         JQuickHtmlNode node = new JQuickHtmlNode() {
             @Override
             public String getNodeName() {

@@ -23,15 +23,10 @@ import io.github.paohaijiao.bi.core.chart.spi.JQuickChartTypeMeta;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 
-import java.util.ArrayList;
-import java.util.UUID;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 /**
  * 图表工厂。统一按字符串类型标识解析内置枚举类型与 SPI 扩展类型并创建图表实例。
- *
  */
 public final class JQuickChartFactory {
 

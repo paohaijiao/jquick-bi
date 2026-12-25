@@ -21,11 +21,12 @@ package io.github.paohaijiao.bi.core.interact;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
+
 /**
  * 交互协议。浏览器事件统一转换为该协议后交给服务端重新编排。
  *

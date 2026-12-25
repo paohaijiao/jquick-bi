@@ -26,8 +26,7 @@ import java.util.Objects;
 
 /**
  * 图表类型元信息，描述一个通过 SPI 注册的图表类型。
- *
- * */
+ */
 public final class JQuickChartTypeMeta {
 
     private final String name;

@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.ops;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 看板快照分享令牌。
  *

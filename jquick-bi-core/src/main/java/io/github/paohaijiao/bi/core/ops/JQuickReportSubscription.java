@@ -20,11 +20,12 @@ package io.github.paohaijiao.bi.core.ops;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
+
 /**
  * 报表订阅配置。推送渠道与接收人由服务端调度任务消费。
  *

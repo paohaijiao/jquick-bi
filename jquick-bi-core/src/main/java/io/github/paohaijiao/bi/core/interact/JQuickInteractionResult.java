@@ -21,9 +21,10 @@ package io.github.paohaijiao.bi.core.interact;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
+import lombok.Data;
 
 import java.util.*;
-import lombok.Data;
+
 /**
  * 交互处理结果。局部刷新返回 AST 节点片段，重定向与状态更新返回对应描述。
  *

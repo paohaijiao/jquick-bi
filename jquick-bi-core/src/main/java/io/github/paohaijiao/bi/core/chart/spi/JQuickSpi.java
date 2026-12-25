@@ -18,11 +18,7 @@
  */
 package io.github.paohaijiao.bi.core.chart.spi;
 
-import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+import java.lang.annotation.*;
 
 /**
  * 图表类型 SPI 声明，用于把自定义图表类型接入看板内核。

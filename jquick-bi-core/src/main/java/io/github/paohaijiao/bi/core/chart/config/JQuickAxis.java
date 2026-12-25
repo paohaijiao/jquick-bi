@@ -20,6 +20,7 @@ package io.github.paohaijiao.bi.core.chart.config;
 
 import io.github.paohaijiao.bi.core.model.JQuickFieldMeta;
 import lombok.Data;
+
 /**
  * 图表坐标轴配置。
  *

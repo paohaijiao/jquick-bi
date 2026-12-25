@@ -17,6 +17,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.exception;
+
 import lombok.Getter;
 
 /**
@@ -109,7 +110,6 @@ public enum JQuickErrorCode {
 
     /**
      * 按错误码字符串查找枚举常量。
-     *
      */
     public static JQuickErrorCode fromCode(String code) {
         if (code == null || code.trim().isEmpty()) {

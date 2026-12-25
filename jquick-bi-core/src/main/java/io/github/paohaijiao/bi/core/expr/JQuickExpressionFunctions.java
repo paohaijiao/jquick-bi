@@ -84,7 +84,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 返回参数最小值。
-     *
      */
     public BigDecimal min(Object... values) {
         return extreme(values, false);
@@ -92,7 +91,6 @@ public final class JQuickExpressionFunctions {
 
     /**
      * 返回字符串长度。
-     *
      */
     public Integer len(Object value) {
         return Integer.valueOf(String.valueOf(value).length());

@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.layout;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 布局矩形。宽度与高度必须为正数，边界判断使用左闭右开区间。
  *

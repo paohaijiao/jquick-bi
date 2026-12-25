@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.query;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 逻辑查询排序条件。
  *

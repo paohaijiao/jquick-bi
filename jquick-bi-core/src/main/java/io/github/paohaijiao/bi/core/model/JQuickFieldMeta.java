@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.model;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 字段元数据。语义层、查询层、画布绑定与图表渲染共用该描述。
  *
@@ -45,7 +46,6 @@ public class JQuickFieldMeta {
 
     /**
      * 构造字段元数据。
-     *
      */
     public JQuickFieldMeta(String name, String label, JQuickDataType dataType, boolean nullable) {
         setName(name);

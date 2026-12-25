@@ -20,11 +20,11 @@ package io.github.paohaijiao.bi.core.util;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
 
 /**
  * 统一分页对象。页码从 1 开始，总页数为只读计算值。

@@ -26,17 +26,9 @@ import io.github.paohaijiao.bi.core.spi.interact.JQuickInteractionHandler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 交互协议与编辑命令测试。
@@ -44,6 +36,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class JQuickInteractionContractTest {
 
     private final JQuickBIContext context = JQuickBIContext.builder().tenantId("tenant-a").traceId("trace-1").build();
+
+    private static JQuickEditCommand editCommand() {
+        JQuickEditCommand command = new JQuickEditCommand();
+        command.setId("command-1");
+        command.setCommandType(JQuickEditCommandType.MOVE);
+        command.setCanvasId("canvas-1");
+        command.setElementId("element-1");
+        command.setCanvasVersion(7L);
+        command.setOperator("designer");
+        command.setTimestamp(1765000000000L);
+        command.setBeforeValue(Collections.<String, Object>singletonMap("x", 10));
+        Map<String, Object> after = new LinkedHashMap<String, Object>();
+        after.put("x", 20);
+        after.put("y", 30);
+        command.setAfterValue(after);
+        return command;
+    }
 
     @Test
     void interactionCarriesEditCommandAsPayload() {
@@ -152,23 +161,6 @@ class JQuickInteractionContractTest {
                 assertThrows(JQuickBIException.class, () -> interaction.setType(null)).getErrorCode());
         assertEquals(JQuickErrorCode.PARAM_REQUIRED,
                 assertThrows(JQuickBIException.class, () -> interaction.setTargetId("")).getErrorCode());
-    }
-
-    private static JQuickEditCommand editCommand() {
-        JQuickEditCommand command = new JQuickEditCommand();
-        command.setId("command-1");
-        command.setCommandType(JQuickEditCommandType.MOVE);
-        command.setCanvasId("canvas-1");
-        command.setElementId("element-1");
-        command.setCanvasVersion(7L);
-        command.setOperator("designer");
-        command.setTimestamp(1765000000000L);
-        command.setBeforeValue(Collections.<String, Object>singletonMap("x", 10));
-        Map<String, Object> after = new LinkedHashMap<String, Object>();
-        after.put("x", 20);
-        after.put("y", 30);
-        command.setAfterValue(after);
-        return command;
     }
 
     private static class FilterHandler implements JQuickInteractionHandler {

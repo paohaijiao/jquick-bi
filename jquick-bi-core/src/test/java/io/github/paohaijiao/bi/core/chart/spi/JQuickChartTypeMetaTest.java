@@ -18,11 +18,11 @@
  */
 package io.github.paohaijiao.bi.core.chart.spi;
 
-import io.github.paohaijiao.bi.core.chart.example.chart.ExternalWidgetSpi;
-import io.github.paohaijiao.bi.core.chart.example.shadow.ShadowBarSpi;
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
 import io.github.paohaijiao.bi.core.chart.JQuickChartFactory;
 import io.github.paohaijiao.bi.core.chart.JQuickChartType;
+import com.example.jquickbi.external.ExternalWidgetSpi;
+import io.github.paohaijiao.bi.core.chart.example.shadow.ShadowBarSpi;
 import io.github.paohaijiao.bi.core.chart.spi.fixtures.EarlyGlyphSpi;
 import io.github.paohaijiao.bi.core.chart.spi.fixtures.LateGlyphSpi;
 import io.github.paohaijiao.bi.core.chart.spi.fixtures.UnnamedGlyphSpi;
@@ -37,24 +37,47 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 图表类型元信息与 SPI 加载规则测试。
- *
  */
 class JQuickChartTypeMetaTest {
 
     private static final String SCAN_PACKAGES_PROPERTY = "jquick.bi.chart.spi.packages";
 
     private String originalPackages;
+
+    private static int indexOf(List<JQuickChartTypeMeta> metas, String type) {
+        for (int i = 0; i < metas.size(); i++) {
+            if (type.equals(metas.get(i).getType())) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static JQuickSpi annotation(final String name, final String type,
+                                        final int order, final String description) {
+        return (JQuickSpi) Proxy.newProxyInstance(JQuickSpi.class.getClassLoader(),
+                new Class<?>[]{JQuickSpi.class}, new InvocationHandler() {
+                    @Override
+                    public Object invoke(Object proxy, Method method, Object[] args) {
+                        switch (method.getName()) {
+                            case "name":
+                                return name;
+                            case "type":
+                                return type;
+                            case "order":
+                                return order;
+                            case "description":
+                                return description;
+                            default:
+                                return null;
+                        }
+                    }
+                });
+    }
 
     @BeforeEach
     void captureScanPackages() {
@@ -101,7 +124,7 @@ class JQuickChartTypeMetaTest {
         assertEquals("my-chart", trimmedMeta.getType());
         assertEquals("", trimmedMeta.getDescription());
         assertEquals(JQuickErrorCode.PARAM_REQUIRED,
-        assertThrows(JQuickBIException.class, () -> JQuickChartTypeMeta.of(null, EarlyGlyphSpi.class)).getErrorCode());
+                assertThrows(JQuickBIException.class, () -> JQuickChartTypeMeta.of(null, EarlyGlyphSpi.class)).getErrorCode());
         JQuickSpi blankType = annotation("Nameless", "  \t ", 1, "");
         assertEquals(JQuickErrorCode.PARAM_REQUIRED, assertThrows(JQuickBIException.class, () -> JQuickChartTypeMeta.of(blankType, EarlyGlyphSpi.class)).getErrorCode());
     }
@@ -147,7 +170,7 @@ class JQuickChartTypeMetaTest {
         JQuickChartSpiLoader.refresh();
         assertNull(JQuickChartSpiLoader.resolve("external-widget"));
 
-        System.setProperty(SCAN_PACKAGES_PROPERTY, "io/github/paohaijiao/bi/core/chart/example/chart");
+        System.setProperty(SCAN_PACKAGES_PROPERTY, "com/example/jquickbi/external");
         JQuickChartSpiLoader.refresh();
         JQuickChartTypeMeta meta = JQuickChartSpiLoader.resolve("external-widget");
         assertNotNull(meta);
@@ -173,36 +196,5 @@ class JQuickChartTypeMetaTest {
         assertEquals(JQuickChartType.BAR, chart.getType());
         assertNull(chart.getTypeKey());
         assertEquals("BAR", chart.getEffectiveType());
-    }
-
-    private static int indexOf(List<JQuickChartTypeMeta> metas, String type) {
-        for (int i = 0; i < metas.size(); i++) {
-            if (type.equals(metas.get(i).getType())) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    private static JQuickSpi annotation(final String name, final String type,
-                                        final int order, final String description) {
-        return (JQuickSpi) Proxy.newProxyInstance(JQuickSpi.class.getClassLoader(),
-                new Class<?>[]{JQuickSpi.class}, new InvocationHandler() {
-                    @Override
-                    public Object invoke(Object proxy, Method method, Object[] args) {
-                        switch (method.getName()) {
-                            case "name":
-                                return name;
-                            case "type":
-                                return type;
-                            case "order":
-                                return order;
-                            case "description":
-                                return description;
-                            default:
-                                return null;
-                        }
-                    }
-                });
     }
 }

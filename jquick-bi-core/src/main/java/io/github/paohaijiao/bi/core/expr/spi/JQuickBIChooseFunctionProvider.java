@@ -16,13 +16,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.core.chart.example.chart;
+package io.github.paohaijiao.bi.core.expr.spi;
 
-import io.github.paohaijiao.bi.core.chart.spi.JQuickSpi;
+import java.util.List;
 
 /**
- * 第三方包中的扩展：默认扫描范围之外，需通过系统属性 jquick.bi.chart.spi.packages 显式纳入。
+ * {@code Builtin::CHOOSE(condition, whenTrue, whenFalse)}，按条件选择分支。
+ *
+ * <p>使用 CHOOSE 而非 IF，是因为 IF 与 jquick-java 语法关键字冲突，无法经 Builtin 分派。</p>
  */
-@JQuickSpi(name = "ExternalWidget", order = 30, type = "external-widget", description = "额外扫描包中的扩展图表")
-public class ExternalWidgetSpi {
+public class JQuickBIChooseFunctionProvider extends JQuickBIFunctionProvider {
+
+    public JQuickBIChooseFunctionProvider() {
+        super("CHOOSE", "[BI] 按条件选择分支");
+    }
+
+    @Override
+    public Object invoke(List<Object> args) {
+        validateArgCount(args, 3);
+        return requireResult(functions.choose(args.get(0), args.get(1), args.get(2)));
+    }
 }

@@ -23,23 +23,36 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 数据承载模型的类型取值、不可变视图与 JSON 往返一致性测试。
  */
 class JQuickBIDataSetTest {
+
+    private static JQuickBIRow row(List<String> names, List<Object> values) {
+        return new JQuickBIRow(new ArrayList<String>(names), new ArrayList<Object>(values));
+    }
+
+    private static JQuickBIDataTable table() {
+        List<JQuickBIColumn> columns = Arrays.asList(
+                new JQuickBIColumn("name", "名称", JQuickDataType.STRING, false, 0),
+                new JQuickBIColumn("amount", "金额", JQuickDataType.DOUBLE, true, 1));
+        JQuickBIRow row = row(Arrays.asList("name", "amount"), Arrays.<Object>asList("订单", 12.5d));
+        return new JQuickBIDataTable("orders", columns, Collections.singletonList(row));
+    }
+
+    private static JQuickBIDataSet dataset() {
+        return new JQuickBIDataSet("sales", table());
+    }
+
+    private static Map<String, Object> metadata(String key, String value) {
+        Map<String, Object> result = new LinkedHashMap<String, Object>();
+        result.put(key, value);
+        return result;
+    }
 
     @Test
     void typedAccessReadsValuesByNameAndIndex() {
@@ -124,27 +137,5 @@ class JQuickBIDataSetTest {
         assertEquals(JQuickDataType.DATETIME, JQuickDataType.resolve("timestamp"));
         assertEquals(JQuickErrorCode.PARAM_INVALID,
                 assertThrows(JQuickBIException.class, () -> JQuickDataType.resolve("unknown-type")).getErrorCode());
-    }
-
-    private static JQuickBIRow row(List<String> names, List<Object> values) {
-        return new JQuickBIRow(new ArrayList<String>(names), new ArrayList<Object>(values));
-    }
-
-    private static JQuickBIDataTable table() {
-        List<JQuickBIColumn> columns = Arrays.asList(
-                new JQuickBIColumn("name", "名称", JQuickDataType.STRING, false, 0),
-                new JQuickBIColumn("amount", "金额", JQuickDataType.DOUBLE, true, 1));
-        JQuickBIRow row = row(Arrays.asList("name", "amount"), Arrays.<Object>asList("订单", 12.5d));
-        return new JQuickBIDataTable("orders", columns, Collections.singletonList(row));
-    }
-
-    private static JQuickBIDataSet dataset() {
-        return new JQuickBIDataSet("sales", table());
-    }
-
-    private static Map<String, Object> metadata(String key, String value) {
-        Map<String, Object> result = new LinkedHashMap<String, Object>();
-        result.put(key, value);
-        return result;
     }
 }

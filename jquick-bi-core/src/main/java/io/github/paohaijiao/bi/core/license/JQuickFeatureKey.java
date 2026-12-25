@@ -24,7 +24,6 @@ import lombok.Data;
 
 /**
  * 元素或属性的授权标识，例如 element.chart.gauge、attr.style.grid。
- *
  */
 @Data
 public final class JQuickFeatureKey {

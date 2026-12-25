@@ -20,9 +20,10 @@ package io.github.paohaijiao.bi.core.query;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.*;
-import lombok.Data;
+
 /**
  * 查询请求。
  *

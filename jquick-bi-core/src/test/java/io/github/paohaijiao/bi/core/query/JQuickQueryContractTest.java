@@ -21,28 +21,15 @@ package io.github.paohaijiao.bi.core.query;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
-import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
+import io.github.paohaijiao.bi.core.model.*;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryCache;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryExecutor;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 查询执行、缓存与数据权限测试。
@@ -50,6 +37,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class JQuickQueryContractTest {
 
     private final JQuickBIContext context = JQuickBIContext.builder().tenantId("tenant-a").build();
+
+    private static JQuickQueryRequest request() {
+        return JQuickQueryRequest.builder().dataSetDefinitionId("dataset-1").build();
+    }
+
+    private static JQuickBIDataSet dataset() {
+        JQuickBIColumn column = new JQuickBIColumn("value", "值", JQuickDataType.STRING, false, 0);
+        JQuickBIRow row = new JQuickBIRow(Collections.singletonList("value"), Collections.<Object>singletonList("data"));
+        return new JQuickBIDataSet("result", new JQuickBIDataTable("result", Collections.singletonList(column),
+                Collections.singletonList(row)));
+    }
 
     @Test
     void executorReturnsCoreDataSetForSupportedDataSource() {
@@ -137,17 +135,6 @@ class JQuickQueryContractTest {
         assertEquals(JQuickFilterOperator.GE, restored.getRowFilters().get(1).getOperator());
         assertEquals("phone", restored.getMaskedColumns().get(0));
         assertTrue(restored.isFailClosed());
-    }
-
-    private static JQuickQueryRequest request() {
-        return JQuickQueryRequest.builder().dataSetDefinitionId("dataset-1").build();
-    }
-
-    private static JQuickBIDataSet dataset() {
-        JQuickBIColumn column = new JQuickBIColumn("value", "值", JQuickDataType.STRING, false, 0);
-        JQuickBIRow row = new JQuickBIRow(Collections.singletonList("value"), Collections.<Object>singletonList("data"));
-        return new JQuickBIDataSet("result", new JQuickBIDataTable("result", Collections.singletonList(column),
-                Collections.singletonList(row)));
     }
 
     private static class StubExecutor implements JQuickQueryExecutor {

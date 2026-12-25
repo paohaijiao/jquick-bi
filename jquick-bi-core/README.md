@@ -25,7 +25,9 @@ JQuick BI 的公共类型与能力层。data、semantic、query、server、visua
 
 ## 职责
 
-- 数据承载：`JQuickFieldMeta`、`JQuickBIColumn`、`JQuickBIRow`、`JQuickBIDataTable`、`JQuickBIDataSet`，支持按列名与下标取值、类型安全转换和不可变视图。`JQuickBIRow` 继承 javelin-core 的行实现，复用其类型转换并补充列顺序、下标取值与不可变视图；`JQuickBIDataSet.toStatementDataSet()` 把首表转换为 javelin 数据集以复用分组、排序与聚合能力。
+- 数据承载：`JQuickFieldMeta`、`JQuickBIColumn`、`JQuickBIRow`、`JQuickBIDataTable`、`JQuickBIDataSet`
+  ，支持按列名与下标取值、类型安全转换和不可变视图。`JQuickBIRow` 继承 javelin-core 的行实现，复用其类型转换并补充列顺序、下标取值与不可变视图；
+  `JQuickBIDataSet.toStatementDataSet()` 把首表转换为 javelin 数据集以复用分组、排序与聚合能力。
 - 公共模型：画布、布局、语义、查询、交互、编辑命令、运维、鉴权、图表与 HTML AST 的接口和枚举。
 - 表达式抽象：`JQuickExpression`（源文本持有者）、`JQuickExpressionParser`、`JQuickEvaluator`，求值实现直接接受表达式字符串，由自研表达式引擎解析执行并注册。
 - 上下文：`JQuickBIContext`、`JQuickRequestContext`，贯穿租户、主体、语言、时区、追踪标识与超时预算。
@@ -81,10 +83,12 @@ boolean allowed = JQuickLicenseSupport.isAllowed(
 ## 扩展点
 
 - 新增跨模块公共模型：在本模块定义接口，由使用方模块实现，避免在兄弟模块内另起别名。
-- 新增能力实现：实现对应 SPI，以 `@Priority` 或 `getPriority()` 声明优先级，并在 `META-INF/services/<SPI 全限定名>` 中注册；热重载时调用 `JQuickSpiRegistry.reload(接口.class)`。
+- 新增能力实现：实现对应 SPI，以 `@Priority` 或 `getPriority()` 声明优先级，并在 `META-INF/services/<SPI 全限定名>`
+  中注册；热重载时调用 `JQuickSpiRegistry.reload(接口.class)`。
 - 替换授权规则：实现 `JQuickLicense` 并注册；未注册时免费能力放行、非免费能力拒绝，注册后要求全部实现放行。
 - 添加授权钩子：实现 `JQuickLicenseHook` 并注册，`beforeCreate`、`beforeSetAttribute`、`beforeRender` 与 `onBlocked` 按优先级执行。
-- 自定义文案来源或包回溯策略：实现 javelin-core 的 `BundleLoaderSPI`、`PackageLookupSPI` 并注册，本模块不重复定义国际化 SPI。
+- 自定义文案来源或包回溯策略：实现 javelin-core 的 `BundleLoaderSPI`、`PackageLookupSPI` 并注册，本模块不重复定义国际化
+  SPI。
 
 ## 构建
 

@@ -20,19 +20,14 @@ package io.github.paohaijiao.bi.core.model;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import lombok.Data;
+import java.util.*;
 
 /**
  * 查询结果行。
@@ -75,6 +70,52 @@ public class JQuickBIRow extends com.github.paohaijiao.statement.JQuickRow {
         this.columnNames = new ArrayList<String>(columnNames);
         for (int i = 0; i < columnNames.size(); i++) {
             super.put(columnNames.get(i), values.get(i));
+        }
+    }
+
+    private static String asString(Object value) {
+        return value == null ? "" : String.valueOf(value);
+    }
+
+    private static Integer asInteger(Object value, String name) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number) {
+            return ((Number) value).intValue();
+        }
+        try {
+            return Integer.valueOf(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是整数类型", e);
+        }
+    }
+
+    private static Long asLong(Object value, String name) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number) {
+            return ((Number) value).longValue();
+        }
+        try {
+            return Long.valueOf(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是长整数类型", e);
+        }
+    }
+
+    private static Double asDouble(Object value, String name) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number) {
+            return ((Number) value).doubleValue();
+        }
+        try {
+            return Double.valueOf(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是数值类型", e);
         }
     }
 
@@ -429,52 +470,6 @@ public class JQuickBIRow extends com.github.paohaijiao.statement.JQuickRow {
     private void checkMutable() {
         if (immutable) {
             throw new UnsupportedOperationException("不可变行视图不支持写入");
-        }
-    }
-
-    private static String asString(Object value) {
-        return value == null ? "" : String.valueOf(value);
-    }
-
-    private static Integer asInteger(Object value, String name) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof Number) {
-            return ((Number) value).intValue();
-        }
-        try {
-            return Integer.valueOf(String.valueOf(value));
-        } catch (NumberFormatException e) {
-            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是整数类型", e);
-        }
-    }
-
-    private static Long asLong(Object value, String name) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof Number) {
-            return ((Number) value).longValue();
-        }
-        try {
-            return Long.valueOf(String.valueOf(value));
-        } catch (NumberFormatException e) {
-            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是长整数类型", e);
-        }
-    }
-
-    private static Double asDouble(Object value, String name) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof Number) {
-            return ((Number) value).doubleValue();
-        }
-        try {
-            return Double.valueOf(String.valueOf(value));
-        } catch (NumberFormatException e) {
-            throw JQuickBIException.of(JQuickErrorCode.QUERY_RESULT_MISMATCH, "列 " + name + " 不是数值类型", e);
         }
     }
 }

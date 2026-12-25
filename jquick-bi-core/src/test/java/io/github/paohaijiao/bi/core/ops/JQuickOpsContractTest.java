@@ -26,21 +26,22 @@ import io.github.paohaijiao.bi.core.spi.infra.JQuickScheduler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 调度、审计、分享与全局配置测试。
  */
 class JQuickOpsContractTest {
+
+    private static JQuickScheduledTask task() {
+        JQuickScheduledTask task = new JQuickScheduledTask();
+        task.setId("task-1");
+        task.setCron("0 0/5 * * * ?");
+        task.setHandlerKey("cache.refresh");
+        return task;
+    }
 
     @Test
     void schedulerRegistersTriggersAndReportsStatus() {
@@ -128,14 +129,6 @@ class JQuickOpsContractTest {
                 JQuickJsonUtils.toJson(event), JQuickDomainEvent.class);
         assertEquals("canvas.updated", restoredEvent.getEventType());
         assertEquals(3, ((Number) restoredEvent.getPayload().get("version")).intValue());
-    }
-
-    private static JQuickScheduledTask task() {
-        JQuickScheduledTask task = new JQuickScheduledTask();
-        task.setId("task-1");
-        task.setCron("0 0/5 * * * ?");
-        task.setHandlerKey("cache.refresh");
-        return task;
     }
 
     private static class StubScheduler implements JQuickScheduler {

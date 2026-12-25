@@ -29,15 +29,14 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 布局重叠、吸附与放置校验测试。
  */
 class JQuickLayoutContractTest {
+
+    private static final JQuickLayoutType ABSOLUTE_TYPE = JQuickLayoutType.ABSOLUTE;
 
     @Test
     void rectIntersectionExcludesTouchingEdges() {
@@ -95,8 +94,6 @@ class JQuickLayoutContractTest {
         JQuickRect union = new JQuickRect(0, 0, 10, 10).union(new JQuickRect(20, 5, 10, 10));
         assertEquals(new JQuickRect(0, 0, 30, 15), union);
     }
-
-    private static final JQuickLayoutType ABSOLUTE_TYPE = JQuickLayoutType.ABSOLUTE;
 
     private static class AbsoluteLayout implements JQuickLayout {
 

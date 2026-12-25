@@ -20,7 +20,6 @@ package io.github.paohaijiao.bi.core.chart.spi;
 
 /**
  * 第三方扩展示例：六指标雷达蛛网，当期/上期双序列。
- *
  */
 @JQuickSpi(name = "CoolCyanTechPolarAreaTwoActivityRadar", order = 2044, type = "coolcyantechpolarareatwo-activity-radar", description = "two ACTIVITY：六指标雷达蛛网，当期/上期双序列")
 public class CoolCyanTechPolarAreaTwoActivityRadar {

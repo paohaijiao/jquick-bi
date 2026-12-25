@@ -30,15 +30,11 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
-/** 图表类型 SPI 扩展机制测试：注解扫描、元信息、工厂创建与序列化。 */
+/**
+ * 图表类型 SPI 扩展机制测试：注解扫描、元信息、工厂创建与序列化。
+ */
 class JQuickChartSpiTest {
 
     private static final String EXT_TYPE = "coolcyantechpolarareatwo-activity-radar";

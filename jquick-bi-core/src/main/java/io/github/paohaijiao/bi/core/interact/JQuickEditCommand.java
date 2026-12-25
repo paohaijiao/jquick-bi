@@ -20,11 +20,12 @@ package io.github.paohaijiao.bi.core.interact;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
+
 /**
  * 画布编辑命令。携带变更前后值、画布版本、操作者与时间戳，可序列化后经交互协议提交。
  */
@@ -61,8 +62,7 @@ public class JQuickEditCommand {
 
     /**
      * 设置命令类型。
-     *
-     * */
+     */
     public void setCommandType(JQuickEditCommandType commandType) {
         if (commandType == null) {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "编辑命令类型不能为 null");

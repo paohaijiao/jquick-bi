@@ -21,6 +21,7 @@ package io.github.paohaijiao.bi.core.model;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import lombok.Data;
+
 /**
  * 查询结果列定义。列序号决定其在行数据中的下标位置。
  *
@@ -47,7 +48,6 @@ public class JQuickBIColumn {
 
     /**
      * 构造列定义。
-     *
      */
     public JQuickBIColumn(String name, String label, JQuickDataType dataType, boolean nullable, int ordinal) {
         setName(name);

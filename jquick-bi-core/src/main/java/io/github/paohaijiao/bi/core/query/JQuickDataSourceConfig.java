@@ -20,11 +20,12 @@ package io.github.paohaijiao.bi.core.query;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
+
 /**
  * 数据源配置。凭据不明文保存，此处仅记录外部配置的引用标识。
  *

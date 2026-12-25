@@ -22,11 +22,11 @@ import io.github.paohaijiao.bi.core.canvas.JQuickBinding;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.render.JQuickStyleDeclaration;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 画布元素测试实现。

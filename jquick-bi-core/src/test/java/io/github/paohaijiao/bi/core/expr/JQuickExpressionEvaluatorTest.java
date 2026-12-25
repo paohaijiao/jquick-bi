@@ -18,6 +18,7 @@
  */
 package io.github.paohaijiao.bi.core.expr;
 
+import com.github.paohaijiao.function.manager.JQuickMethodInvocationManager;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
@@ -28,24 +29,13 @@ import org.junit.jupiter.api.function.Executable;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * 表达式求值器的用户视角测试。
- *
- * <p>前置假设：表达式引擎实现已在 classpath 上注册；业务上下文不参与求值，
- * evaluator 的实例可以被并发复用。每个用例只验证一个设计约定。</p>
+ * 表达式求值器的用户视角测试。表达式语法遵循 jquick-java 原生规则，
+ * BI 内置函数通过组件 SPI 以 Builtin::NAME(...) 方式调用。
  */
 class JQuickExpressionEvaluatorTest {
 
@@ -55,7 +45,6 @@ class JQuickExpressionEvaluatorTest {
 
     @BeforeEach
     void setUp() {
-        // 前置假设：调用方传入普通 HashMap；求值器只读变量表，不得污染调用方状态。
         evaluator = new JQuickExpressionEvaluator();
         variables = new HashMap<String, Object>();
         variables.put("amount", 4);
@@ -65,13 +54,9 @@ class JQuickExpressionEvaluatorTest {
         variables.put("zero", 0);
     }
 
-    // ---------------- 正向主流程 ----------------
-
     @Test
     void should_return_big_decimal_when_arithmetic_expression_is_valid() {
-        // 设计约定：数值结果统一为 BigDecimal，避免二进制浮点误差进入 BI 计算链路。
         Object result = evaluator.evaluate("${amount} * (2 + 3)", variables);
-
         assertInstanceOf(BigDecimal.class, result);
         assertEquals(0, new BigDecimal("20").compareTo((BigDecimal) result));
     }
@@ -97,41 +82,53 @@ class JQuickExpressionEvaluatorTest {
     }
 
     @Test
-    void should_apply_boolean_negation_when_unary_not_is_used() {
-        // 设计约定：'!' 后不跟 '=' 时按一元取反处理，数值 0 视为 false。
-        assertEquals(Boolean.TRUE, evaluator.evaluate("!(score > 90)", variables));
-        assertEquals(Boolean.TRUE, evaluator.evaluate("!zero", variables));
+    void should_apply_boolean_negation_when_not_function_is_used() {
+        // 设计约定：jquick-java 语法不提供 '!' 一元运算符，取反由 SPI 注册的 NOT 函数完成。
+        assertEquals(Boolean.TRUE, evaluator.evaluate("Builtin::NOT(score > 90)", variables));
+        assertEquals(Boolean.TRUE, evaluator.evaluate("Builtin::NOT(zero)", variables));
+        assertEquals(Boolean.FALSE, evaluator.evaluate("Builtin::NOT(score >= 60)", variables));
     }
 
     @Test
     void should_round_half_up_when_round_function_is_called() {
         // 设计约定：ROUND 使用 HALF_UP，而不是 HALF_EVEN。
-        Object result = evaluator.evaluate("ROUND(${price} * 0.06, 2)", variables);
+        Object result = evaluator.evaluate("Builtin::ROUND(${price} * 0.06, 2)", variables);
 
         assertInstanceOf(BigDecimal.class, result);
         assertEquals(0, new BigDecimal("7.41").compareTo((BigDecimal) result));
     }
 
     @Test
-    void should_keep_eight_decimal_places_when_division_is_used() {
-        // 设计约定：'/' 被翻译为 div 函数，按 8 位小数 HALF_UP 输出。
-        Object result = evaluator.evaluate("1 / 3", variables);
+    void should_keep_eight_decimal_places_when_div_function_is_used() {
+        // 设计约定：DIV 按 8 位小数 HALF_UP 输出，避免整除截断。
+        Object result = evaluator.evaluate("Builtin::DIV(1, 3)", variables);
 
         assertEquals(0, new BigDecimal("0.33333333").compareTo((BigDecimal) result));
     }
 
     @Test
-    void should_return_integer_when_len_function_is_top_level() {
-        // 设计约定：LEN 是唯一不做 BigDecimal 归一化的内置函数，直接返回长度整数。
-        assertEquals(Integer.valueOf(3), evaluator.evaluate("LEN(\"abc\")", variables));
+    void should_return_big_decimal_when_len_function_is_top_level() {
+        // 设计约定：所有数值结果统一归一化为 BigDecimal，包括 LEN 的长度结果。
+        Object result = evaluator.evaluate("Builtin::LEN(\"abc\")", variables);
+        assertEquals(0, new BigDecimal("3").compareTo((BigDecimal) result));
     }
 
     @Test
-    void should_evaluate_function_names_case_insensitively_when_builtin_is_used() {
-        // 设计约定：内置函数名大小写不敏感，便于兼容历史配置中的大小写混用。
-        Object result = evaluator.evaluate("abs(0 - 5)", variables);
+    void should_evaluate_extreme_functions_when_registered_through_component_spi() {
+        JQuickMethodInvocationManager manager = JQuickMethodInvocationManager.getInstance();
+        assertTrue(manager.hasMethod("ROUND"));
+        assertTrue(manager.hasMethod("ABS"));
+        assertTrue(manager.hasMethod("MAX"));
+        assertTrue(manager.hasMethod("MIN"));
+        assertTrue(manager.hasMethod("LEN"));
+        assertTrue(manager.hasMethod("DIV"));
+        assertTrue(manager.hasMethod("NOT"));
+        assertTrue(manager.hasMethod("CHOOSE"));
 
-        assertEquals(0, new BigDecimal("5").compareTo((BigDecimal) result));
+        Object max = evaluator.evaluate("Builtin::MAX(1, 2.5, 2)", variables);
+        Object min = evaluator.evaluate("Builtin::MIN(1, 0 - 3, 2)", variables);
+        assertEquals(0, new BigDecimal("2.5").compareTo((BigDecimal) max));
+        assertEquals(0, new BigDecimal("-3").compareTo((BigDecimal) min));
     }
 
     @Test
@@ -144,50 +141,38 @@ class JQuickExpressionEvaluatorTest {
     // ---------------- 边界与隐含约定 ----------------
 
     @Test
-    void should_short_circuit_if_when_unselected_branch_is_invalid() {
-        // 设计约定：顶层 IF 分支惰性求值；未选中的分支即使引用不存在的变量也不能报错。
+    void should_choose_branch_when_condition_is_numeric_or_boolean() {
         assertEquals("pass", evaluator.evaluate(
-                "IF(score >= 60, \"pass\", ${missing.value})", variables));
+                "Builtin::CHOOSE(score >= 60, \"pass\", \"fail\")", variables));
+        assertEquals("yes", evaluator.evaluate("Builtin::CHOOSE(1, \"yes\", \"no\")", variables));
+        assertEquals("no", evaluator.evaluate("Builtin::CHOOSE(zero, \"yes\", \"no\")", variables));
     }
 
     @Test
-    void should_accept_trailing_semicolon_when_source_is_top_level_if() {
-        // 设计约定：配置里的表达式可能带分号，顶层 IF 判定会先剥离结尾分号。
+    void should_accept_trailing_semicolon_when_source_has_terminator() {
+        // 设计约定：配置里的表达式可能带分号，求值前剥离结尾分号。
         assertEquals("pass", evaluator.evaluate(
-                "IF(score >= 60, \"pass\", \"fail\");", variables));
+                "Builtin::CHOOSE(score >= 60, \"pass\", \"fail\");", variables));
     }
 
     @Test
-    void should_accept_numeric_condition_when_if_condition_is_zero_or_non_zero() {
-        // 设计约定：IF 条件允许多态输入，非 0 数值等价于 true，0 等价于 false。
-        assertEquals("yes", evaluator.evaluate("IF(1, \"yes\", \"no\")", variables));
-        assertEquals("no", evaluator.evaluate("IF(zero, \"yes\", \"no\")", variables));
-    }
-
-    @Test
-    void should_resolve_nested_reference_to_null_when_path_is_missing() {
-        // 设计约定：${a.b} 采用宽松解析，路径不存在时返回 null，而不是抛异常。
-        assertNull(evaluator.evaluate("${missing.value}", variables));
-    }
-
-    @Test
-    void should_not_mutate_caller_variables_when_references_are_rewritten() {
-        // 设计约定：引擎别名与引用别名只存在于内部执行上下文，不得写入调用方 Map。
+    void should_not_mutate_caller_variables_when_evaluating() {
+        // 设计约定：求值只使用调用方变量的副本，不得写入额外键。
+        Map<String, Object> before = new HashMap<String, Object>(variables);
         evaluator.evaluate("${amount} + 1", variables);
 
-        assertFalse(variables.containsKey("_biV0"));
-        assertFalse(variables.containsKey("__biExprFunctions"));
+        assertEquals(before, variables);
     }
 
     @Test
-    void should_keep_functions_when_variable_name_collides_with_internal_alias() {
-        // 设计约定：若调用方占用 __biExprFunctions，求值器自动换用带下划线的别名。
-        variables.put("__biExprFunctions", "occupied");
+    void should_keep_functions_when_variable_name_collides_with_function_name() {
+        // 设计约定：Builtin 函数通过组件 SPI 分派，不受调用方同名变量影响。
+        variables.put("ROUND", "occupied");
 
-        Object result = evaluator.evaluate("ABS(0 - 5)", variables);
+        Object result = evaluator.evaluate("Builtin::ROUND(${price} * 0.06, 2)", variables);
 
-        assertEquals(0, new BigDecimal("5").compareTo((BigDecimal) result));
-        assertEquals("occupied", variables.get("__biExprFunctions"));
+        assertEquals(0, new BigDecimal("7.41").compareTo((BigDecimal) result));
+        assertEquals("occupied", variables.get("ROUND"));
     }
 
     @Test
@@ -243,63 +228,65 @@ class JQuickExpressionEvaluatorTest {
 
     @Test
     void should_reject_division_by_zero_when_divisor_is_zero() {
-        // 设计约定：除零返回 null 后被求值器转换为业务异常，而不是产生 Infinity。
-        assertBiException(() -> evaluator.evaluate("1 / zero", variables),
+        // 设计约定：除零由 SPI 函数转换为业务异常，而不是产生 Infinity。
+        assertBiException(() -> evaluator.evaluate("Builtin::DIV(1, zero)", variables),
                 JQuickErrorCode.PARAM_INVALID, "表达式求值失败");
     }
 
     @Test
-    void should_reject_string_condition_when_if_condition_is_not_boolean_or_number() {
-        // 设计约定：IF 条件只接受 Boolean/Number；字符串 "true" 不会被隐式转换。
-        assertBiException(() -> evaluator.evaluate("IF(\"yes\", 1, 2)", variables),
-                JQuickErrorCode.PARAM_INVALID, "表达式条件需要布尔结果");
+    void should_follow_java_parse_boolean_when_choose_condition_is_string() {
+        // 设计约定：CHOOSE 条件沿用 Boolean.parseBoolean 字符串语义，非 "true" 字符串视为 false。
+        assertEquals(0, new BigDecimal("2").compareTo(
+                (BigDecimal) evaluator.evaluate("Builtin::CHOOSE(\"yes\", 1, 2)", variables)));
+        assertEquals(0, new BigDecimal("1").compareTo(
+                (BigDecimal) evaluator.evaluate("Builtin::CHOOSE(\"true\", 1, 2)", variables)));
     }
 
     @Test
     void should_reject_unknown_bare_identifier_when_variable_is_not_declared() {
         // 设计约定：裸标识符必须声明；缺少变量属于配置错误，不按 null 处理。
         assertBiException(() -> evaluator.evaluate("missing + 1", variables),
-                JQuickErrorCode.PARAM_INVALID, "表达式变量不存在: missing");
+                JQuickErrorCode.PARAM_INVALID, "表达式求值失败");
     }
 
     @Test
     void should_reject_unknown_function_when_name_is_not_builtin() {
-        // 设计约定：未识别的函数名按未知标识符处理，避免静默调用外部方法。
+        // 设计约定：组件语法仅允许 Builtin:: 分派已注册函数，未知函数名按语法错误处理。
         assertBiException(() -> evaluator.evaluate("UNKNOWN(1)", variables),
-                JQuickErrorCode.PARAM_INVALID, "表达式变量不存在: UNKNOWN");
+                JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }
 
     @Test
     void should_reject_invalid_reference_when_braces_contain_symbol() {
-        // 设计约定：${} 内只接受字母/下划线开头的标识符与点号路径。
+        // 设计约定：${} 内只接受组件词法允许的单个标识符。
         assertBiException(() -> evaluator.evaluate("${bad-name}", variables),
-                JQuickErrorCode.PARAM_INVALID, "变量引用名称非法");
+                JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }
 
     @Test
     void should_reject_unclosed_reference_when_closing_brace_is_missing() {
         // 设计约定：变量引用必须闭合，避免把残缺配置误解析成普通文本。
         assertBiException(() -> evaluator.evaluate("${amount", variables),
-                JQuickErrorCode.PARAM_INVALID, "变量引用缺少结束符");
+                JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }
 
     @Test
     void should_reject_unterminated_string_when_quote_is_missing() {
-        // 设计约定：字符串字面量必须闭合，转义字符由引擎原样透传。
+        // 设计约定：字符串字面量必须闭合。
         assertBiException(() -> evaluator.evaluate("\"abc", variables),
-                JQuickErrorCode.PARAM_INVALID, "字符串字面量缺少结束引号");
+                JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }
 
     @Test
     void should_reject_unsupported_character_when_source_contains_symbol() {
-        // 设计约定：表达式语言只开放白名单字符，未知符号立即失败。
+        // 设计约定：组件词法无法识别的符号按语法错误拒绝。
         assertBiException(() -> evaluator.evaluate("1 @ 2", variables),
-                JQuickErrorCode.PARAM_INVALID, "表达式出现无法识别的字符: @");
+                JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }
 
     @Test
     void should_reject_incomplete_expression_when_trailing_operator_exists() {
-        // 设计约定：残缺表达式不能被执行引擎静默接受。
+        // 设计约定：残缺表达式不能被组件静默接受。
         assertBiException(() -> evaluator.evaluate("1 +", variables),
                 JQuickErrorCode.PARAM_INVALID, "表达式语法不完整");
     }

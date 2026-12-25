@@ -17,7 +17,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.query;
+
 import lombok.Data;
+
 /**
  * 查询结果元信息。用于慢查询治理、缓存命中统计与审计。
  *

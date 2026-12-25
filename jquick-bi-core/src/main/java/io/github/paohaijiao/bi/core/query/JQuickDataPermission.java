@@ -20,11 +20,12 @@ package io.github.paohaijiao.bi.core.query;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
+
 /**
  * 数据权限条件。由鉴权上下文产出，查询层统一合并；条件为空时按 fail-closed 拒绝返回全量数据。
  *

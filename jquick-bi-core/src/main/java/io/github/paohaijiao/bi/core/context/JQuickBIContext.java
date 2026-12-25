@@ -19,12 +19,13 @@
 package io.github.paohaijiao.bi.core.context;
 
 import io.github.paohaijiao.bi.core.auth.JQuickPrincipal;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
-import lombok.Data;
+
 /**
  * BI 执行上下文。承载租户、主体、语言、时区、追踪标识、超时预算与授权凭证。
  */

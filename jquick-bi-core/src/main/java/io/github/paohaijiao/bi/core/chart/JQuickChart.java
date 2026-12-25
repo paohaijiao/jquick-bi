@@ -18,16 +18,13 @@
  */
 package io.github.paohaijiao.bi.core.chart;
 
-import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
-import io.github.paohaijiao.bi.core.chart.config.JQuickDataLabel;
-import io.github.paohaijiao.bi.core.chart.config.JQuickLegend;
-import io.github.paohaijiao.bi.core.chart.config.JQuickSeries;
-import io.github.paohaijiao.bi.core.chart.config.JQuickTooltip;
+import io.github.paohaijiao.bi.core.chart.config.*;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.*;
-import lombok.Data;
+
 /**
  * 图表模型。
  *

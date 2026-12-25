@@ -29,7 +29,6 @@ public interface JQuickBinding {
 
     /**
      * 返回被引用的数据集定义标识。
-     *
      */
     String getDataSetDefinitionId();
 

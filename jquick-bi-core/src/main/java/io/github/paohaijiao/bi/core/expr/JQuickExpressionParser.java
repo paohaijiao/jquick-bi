@@ -18,8 +18,6 @@
  */
 package io.github.paohaijiao.bi.core.expr;
 
-import io.github.paohaijiao.bi.core.exception.JQuickBIException;
-
 /**
  * 表达式解析 SPI。解析实现由自研表达式引擎提供并注册。
  *

@@ -20,10 +20,10 @@ package io.github.paohaijiao.bi.core.model;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.*;
-import lombok.Data;
 
 /**
  * 数据集：一张或多张数据表的容器。所有模块间的数据交付均使用该类型。
@@ -66,6 +66,29 @@ public class JQuickBIDataSet {
     public JQuickBIDataSet(String name, List<JQuickBIDataTable> tables) {
         setName(name);
         setTables(tables);
+    }
+
+    private static Class<?> javaTypeOf(JQuickDataType type) {
+        switch (type) {
+            case STRING:
+                return String.class;
+            case INTEGER:
+                return Integer.class;
+            case LONG:
+                return Long.class;
+            case DECIMAL:
+                return BigDecimal.class;
+            case DOUBLE:
+                return Double.class;
+            case BOOLEAN:
+                return Boolean.class;
+            case DATE:
+            case DATETIME:
+            case TIME:
+                return Date.class;
+            default:
+                return Object.class;
+        }
     }
 
     /**
@@ -232,29 +255,6 @@ public class JQuickBIDataSet {
             rows.add(new com.github.paohaijiao.statement.JQuickRow(row.toMap()));
         }
         return new com.github.paohaijiao.statement.JQuickDataSet(columns, rows);
-    }
-
-    private static Class<?> javaTypeOf(JQuickDataType type) {
-        switch (type) {
-            case STRING:
-                return String.class;
-            case INTEGER:
-                return Integer.class;
-            case LONG:
-                return Long.class;
-            case DECIMAL:
-                return BigDecimal.class;
-            case DOUBLE:
-                return Double.class;
-            case BOOLEAN:
-                return Boolean.class;
-            case DATE:
-            case DATETIME:
-            case TIME:
-                return Date.class;
-            default:
-                return Object.class;
-        }
     }
 
     /**

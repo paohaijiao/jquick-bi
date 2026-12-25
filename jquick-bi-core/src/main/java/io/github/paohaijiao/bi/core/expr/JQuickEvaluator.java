@@ -29,20 +29,11 @@ public interface JQuickEvaluator {
 
     /**
      * 求值表达式源文本。
-     *
-     * @param source    表达式源文本
-     * @param variables 变量表
-     * @param context   业务上下文，可为 null
-     * @return 求值结果
      */
     Object evaluate(String source, Map<String, Object> variables, JQuickBIContext context);
 
     /**
      * 求值表达式源文本，不传业务上下文。
-     *
-     * @param source    表达式源文本
-     * @param variables 变量表
-     * @return 求值结果
      */
     default Object evaluate(String source, Map<String, Object> variables) {
         return evaluate(source, variables, null);
@@ -50,11 +41,6 @@ public interface JQuickEvaluator {
 
     /**
      * 求值表达式对象。
-     *
-     * @param expression 表达式对象
-     * @param variables  变量表
-     * @param context    业务上下文，可为 null
-     * @return 求值结果
      */
     default Object evaluate(JQuickExpression expression, Map<String, Object> variables, JQuickBIContext context) {
         if (expression == null) {
@@ -65,10 +51,6 @@ public interface JQuickEvaluator {
 
     /**
      * 求值表达式对象，不传业务上下文。
-     *
-     * @param expression 表达式对象
-     * @param variables  变量表
-     * @return 求值结果
      */
     default Object evaluate(JQuickExpression expression, Map<String, Object> variables) {
         return evaluate(expression, variables, null);

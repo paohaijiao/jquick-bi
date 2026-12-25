@@ -22,6 +22,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureKey;
 import lombok.Data;
+
 /**
  * HTML 属性定义。名称、转义策略与授权标识由元素定义方声明。
  *

@@ -18,11 +18,7 @@
  */
 package io.github.paohaijiao.bi.core.chart;
 
-import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
-import io.github.paohaijiao.bi.core.chart.config.JQuickDataLabel;
-import io.github.paohaijiao.bi.core.chart.config.JQuickLegend;
-import io.github.paohaijiao.bi.core.chart.config.JQuickSeries;
-import io.github.paohaijiao.bi.core.chart.config.JQuickTooltip;
+import io.github.paohaijiao.bi.core.chart.config.*;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickDataType;
@@ -30,21 +26,9 @@ import io.github.paohaijiao.bi.core.model.JQuickFieldMeta;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 图表模型业务契约测试。

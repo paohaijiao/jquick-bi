@@ -18,8 +18,10 @@
  */
 package io.github.paohaijiao.bi.core.context;
 
-import java.util.UUID;
 import lombok.Data;
+
+import java.util.UUID;
+
 /**
  * 单次请求上下文。携带请求级追踪信息并引用 BI 执行上下文。
  */

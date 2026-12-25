@@ -20,11 +20,12 @@ package io.github.paohaijiao.bi.core.event;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
+
 /**
  * 领域事件。用于画布变更审计、查询执行埋点与上层订阅。
  */

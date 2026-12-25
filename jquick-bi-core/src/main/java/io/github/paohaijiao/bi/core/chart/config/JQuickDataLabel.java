@@ -17,7 +17,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.core.chart.config;
+
 import lombok.Data;
+
 /**
  * 图表数据标签配置。
  *
