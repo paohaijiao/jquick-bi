@@ -97,14 +97,11 @@ public class JQuickBIAbsoluteLayout implements JQuickLayout {
     }
 
     protected boolean withinCanvas(JQuickCanvas canvas, JQuickRect rect) {
-        return rect.getX() >= 0 && rect.getY() >= 0
-                && rect.getX() + rect.getWidth() <= canvas.getWidth()
-                && rect.getY() + rect.getHeight() <= canvas.getHeight();
+        return rect.getX() >= 0 && rect.getY() >= 0 && rect.getX() + rect.getWidth() <= canvas.getWidth() && rect.getY() + rect.getHeight() <= canvas.getHeight();
     }
 
     protected boolean contains(JQuickRect outer, JQuickRect inner) {
-        return inner.getX() >= outer.getX()
-                && inner.getY() >= outer.getY()
+        return inner.getX() >= outer.getX() && inner.getY() >= outer.getY()
                 && inner.getX() + inner.getWidth() <= outer.getX() + outer.getWidth()
                 && inner.getY() + inner.getHeight() <= outer.getY() + outer.getHeight();
     }

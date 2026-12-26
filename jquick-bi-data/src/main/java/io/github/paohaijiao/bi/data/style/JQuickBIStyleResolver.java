@@ -43,10 +43,6 @@ public class JQuickBIStyleResolver {
 
     /**
      * 按主题基础样式与元素覆盖样式解析最终样式。元素覆盖优先。
-     *
-     * @param canvas  画布
-     * @param element 元素
-     * @return 最终样式声明
      */
     public JQuickStyleDeclaration resolve(JQuickCanvas canvas, JQuickCanvasElement element) {
         if (canvas == null || element == null) {
