@@ -35,6 +35,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class EventPackageTest {
 
+    /**
+     * 校验事件类型不能为空。
+     */
     @Test
     void eventTypeIsRequired() {
         JQuickDomainEvent event = new JQuickDomainEvent();
@@ -44,6 +47,9 @@ class EventPackageTest {
         assertEquals("canvas.element.added", event.getEventType());
     }
 
+    /**
+     * 校验事件负载做防御性拷贝并返回只读视图。
+     */
     @Test
     void payloadIsDefensivelyCopiedAndReadOnly() {
         JQuickDomainEvent event = new JQuickDomainEvent();
@@ -58,6 +64,9 @@ class EventPackageTest {
         assertEquals(JQuickErrorCode.PARAM_REQUIRED, assertThrows(JQuickBIException.class, () -> event.setPayload(null)).getErrorCode());
     }
 
+    /**
+     * 校验审计与追踪字段经 JSON 往返后保持一致。
+     */
     @Test
     void auditFieldsSurviveJsonRoundTrip() {
         JQuickDomainEvent event = new JQuickDomainEvent();
@@ -82,6 +91,9 @@ class EventPackageTest {
         assertEquals("c1", restored.getPayload().get("canvasId"));
     }
 
+    /**
+     * 校验监听器默认 supports 语义与 onEvent 回调。
+     */
     @Test
     void listenerDefaultSupportsAndCallback() {
         final Map<String, Object> received = new LinkedHashMap<String, Object>();

@@ -33,6 +33,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class RenderPackageTest {
 
+    /**
+     * 校验属性定义要求非空白的属性名。
+     */
     @Test
     void attributeDefinitionRequiresNonBlankName() {
         assertEquals(JQuickErrorCode.PARAM_REQUIRED, assertThrows(JQuickBIException.class, () -> new JQuickAttributeDefinition(null, "string"))
@@ -45,6 +48,9 @@ class RenderPackageTest {
         assertEquals(JQuickEscapeStrategy.HTML_ATTRIBUTE, attribute.getEscapeStrategy());
     }
 
+    /**
+     * 校验属性定义拒绝 null 转义策略。
+     */
     @Test
     void attributeDefinitionRejectsNullEscapeStrategy() {
         JQuickAttributeDefinition attribute = new JQuickAttributeDefinition("href", "url");
@@ -58,6 +64,9 @@ class RenderPackageTest {
         assertTrue(attribute.isBooleanAttribute());
     }
 
+    /**
+     * 校验转义策略枚举完整暴露四种策略。
+     */
     @Test
     void escapeStrategyExposesAllFourPolicies() {
         assertArrayEquals(new JQuickEscapeStrategy[]{
@@ -68,6 +77,9 @@ class RenderPackageTest {
         }, JQuickEscapeStrategy.values());
     }
 
+    /**
+     * 校验样式声明按插入顺序将驼峰属性名转为短横线 CSS 文本。
+     */
     @Test
     void styleDeclarationSerializesCamelCaseToKebabCaseInInsertionOrder() {
         JQuickStyleDeclaration style = new JQuickStyleDeclaration();
@@ -84,6 +96,9 @@ class RenderPackageTest {
         assertFalse(style.contains("fontSize"));
     }
 
+    /**
+     * 校验样式声明拒绝 null 属性表与空白属性名。
+     */
     @Test
     void styleDeclarationRejectsNullPropertiesAndBlankKey() {
         assertEquals(JQuickErrorCode.PARAM_REQUIRED,
@@ -97,6 +112,9 @@ class RenderPackageTest {
         assertTrue(style.isEmpty());
     }
 
+    /**
+     * 校验样式声明防御性拷贝属性表并暴露只读视图。
+     */
     @Test
     void styleDeclarationDefensivelyCopiesAndExposesReadOnlyView() {
         Map<String, Object> source = new LinkedHashMap<String, Object>();
@@ -108,6 +126,9 @@ class RenderPackageTest {
         assertThrows(UnsupportedOperationException.class, () -> style.getProperties().put("border", "1px"));
     }
 
+    /**
+     * 校验 HTML 节点渲染不修改自身状态。
+     */
     @Test
     void htmlNodeRendersWithoutMutatingState() {
         JQuickHtmlNode node = new JQuickHtmlNode() {
@@ -138,6 +159,9 @@ class RenderPackageTest {
         assertEquals(first.toString(), second.toString());
     }
 
+    /**
+     * 校验 HTML 文档装配标题、主体与源码入口。
+     */
     @Test
     void htmlDocumentAssemblesTitleBodyAndSourceEntry() {
         final StringBuilder buffer = new StringBuilder();
@@ -198,6 +222,9 @@ class RenderPackageTest {
         assertTrue(buffer.toString().contains("<script src=\"/source.js\"></script>"));
     }
 
+    /**
+     * 校验组件可读取类型标识。
+     */
     @Test
     void componentExposesTypeIdentifier() {
         JQuickComponent component = new JQuickComponent() {

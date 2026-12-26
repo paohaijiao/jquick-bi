@@ -57,15 +57,13 @@ class JQuickSpiRegistryTest {
 
     @Test
     void selectsHighestPriorityImplementationMatchingCondition() {
-        JQuickTestSpi selected = JQuickSpiRegistry.highest(JQuickTestSpi.class,
-                service -> "third".equals(service.getName())).orElseThrow(AssertionError::new);
+        JQuickTestSpi selected = JQuickSpiRegistry.highest(JQuickTestSpi.class, service -> "third".equals(service.getName())).orElseThrow(AssertionError::new);
         assertEquals("third", selected.getName());
     }
 
     @Test
     void filtersRegisteredImplementationsByCondition() {
-        List<JQuickTestSpi> filtered = JQuickSpiRegistry.filtered(JQuickTestSpi.class,
-                service -> "second".equals(service.getName()));
+        List<JQuickTestSpi> filtered = JQuickSpiRegistry.filtered(JQuickTestSpi.class, service -> "second".equals(service.getName()));
         assertEquals(1, filtered.size());
         assertEquals("second", filtered.get(0).getName());
     }
