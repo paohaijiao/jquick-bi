@@ -25,8 +25,6 @@ import lombok.Data;
 
 /**
  * HTML 属性定义。名称、转义策略与授权标识由元素定义方声明。
- *
- * <p>线程安全：实例构造完成后只读。</p>
  */
 @Data
 public class JQuickAttributeDefinition {
@@ -52,9 +50,6 @@ public class JQuickAttributeDefinition {
     /**
      * 构造属性定义。
      *
-     * @param name 属性名称，不可为空
-     * @param type 属性类型描述
-     * @throws JQuickBIException name 为空
      */
     public JQuickAttributeDefinition(String name, String type) {
         setName(name);
@@ -75,8 +70,6 @@ public class JQuickAttributeDefinition {
 
     /**
      * 设置转义策略。
-     *
-     * @param escapeStrategy 转义策略，不可为 null
      */
     public void setEscapeStrategy(JQuickEscapeStrategy escapeStrategy) {
         if (escapeStrategy == null) {

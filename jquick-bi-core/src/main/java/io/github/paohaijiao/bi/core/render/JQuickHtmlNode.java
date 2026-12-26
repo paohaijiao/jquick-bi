@@ -20,30 +20,21 @@ package io.github.paohaijiao.bi.core.render;
 
 /**
  * HTML 语法树节点。
- *
- * <p>线程安全：{@link #render(StringBuilder)} 必须无副作用，同一节点可并发输出。</p>
  */
 public interface JQuickHtmlNode {
 
     /**
      * 返回节点名称。
-     *
-     * @return 节点名称
      */
     String getNodeName();
 
     /**
      * 把节点内容写入给定缓冲区，不修改节点状态。
-     *
-     * @param out 输出缓冲区，不可为 null
-     * @throws IllegalArgumentException out 为 null
      */
     void render(StringBuilder out);
 
     /**
      * 返回节点序列化结果。
-     *
-     * @return HTML 片段
      */
     String toString();
 }

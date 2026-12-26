@@ -21,14 +21,12 @@ package io.github.paohaijiao.bi.core.render;
 /**
  * 可渲染组件标记。翻译器按组件类型决定是否支持该组件。
  *
- * <p>线程安全：实现需保证读取方法不修改内部状态。</p>
  */
 public interface JQuickComponent {
 
     /**
      * 返回组件类型标识。
      *
-     * @return 组件类型标识
      */
     String getComponentType();
 }

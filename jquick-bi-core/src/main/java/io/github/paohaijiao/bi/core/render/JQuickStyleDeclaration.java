@@ -27,8 +27,6 @@ import java.util.Map;
 
 /**
  * 样式声明。以键值结构保存样式，序列化时输出 CSS 文本，不产生 HTML 片段。
- *
- * <p>线程安全：属性映射返回不可修改视图。</p>
  */
 public class JQuickStyleDeclaration {
 
@@ -42,9 +40,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 构造样式声明。
-     *
-     * @param properties 样式属性，不可为 null
-     * @throws JQuickBIException properties 为 null
      */
     public JQuickStyleDeclaration(Map<String, Object> properties) {
         setProperties(properties);
@@ -65,8 +60,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 返回样式属性的不可修改视图。
-     *
-     * @return 样式属性
      */
     public Map<String, Object> getProperties() {
         return Collections.unmodifiableMap(properties);
@@ -74,8 +67,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 设置样式属性。
-     *
-     * @param properties 样式属性，不可为 null
      */
     public void setProperties(Map<String, Object> properties) {
         if (properties == null) {
@@ -86,9 +77,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 返回单个样式值。
-     *
-     * @param name 样式属性名
-     * @return 样式值，不存在返回 null
      */
     public Object get(String name) {
         return properties.get(name);
@@ -96,9 +84,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 设置单个样式值。
-     *
-     * @param name  样式属性名，不可为空
-     * @param value 样式值
      */
     public void set(String name, Object value) {
         if (name == null || name.trim().isEmpty()) {
@@ -109,9 +94,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 移除单个样式属性。
-     *
-     * @param name 样式属性名
-     * @return 被移除的样式值，不存在返回 null
      */
     public Object remove(String name) {
         return properties.remove(name);
@@ -119,9 +101,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 判断是否包含样式属性。
-     *
-     * @param name 样式属性名
-     * @return 包含返回 true
      */
     public boolean contains(String name) {
         return properties.containsKey(name);
@@ -129,8 +108,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 判断样式声明是否为空。
-     *
-     * @return 为空返回 true
      */
     public boolean isEmpty() {
         return properties.isEmpty();
@@ -138,8 +115,6 @@ public class JQuickStyleDeclaration {
 
     /**
      * 按稳定顺序输出 CSS 声明文本，键名中的驼峰写法转换为短横线写法。
-     *
-     * @return CSS 声明文本，无属性时返回空字符串
      */
     public String toCssText() {
         StringBuilder out = new StringBuilder();

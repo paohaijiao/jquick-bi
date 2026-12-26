@@ -20,8 +20,6 @@ package io.github.paohaijiao.bi.core.render;
 
 /**
  * 属性与文本转义策略。AST 层按策略转义，防止属性注入与跨站脚本。
- *
- * <p>线程安全：枚举常量不可变。</p>
  */
 public enum JQuickEscapeStrategy {
 

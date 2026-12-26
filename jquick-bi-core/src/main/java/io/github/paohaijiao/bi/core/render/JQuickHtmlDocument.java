@@ -21,28 +21,21 @@ package io.github.paohaijiao.bi.core.render;
 /**
  * 完整 HTML 页面节点。由 AST 层实现，服务端只负责装配子树与源码入口。
  *
- * <p>线程安全：一次页面装配使用一个实例，不要求跨请求复用。</p>
  */
 public interface JQuickHtmlDocument extends JQuickHtmlNode {
 
     /**
      * 设置页面标题。
-     *
-     * @param title 页面标题
      */
     void setTitle(String title);
 
     /**
      * 添加页面主体子节点。
-     *
-     * @param node 子树根节点
      */
     void addBodyNode(JQuickHtmlNode node);
 
     /**
      * 添加源码获取入口。该入口不受元素授权隔离影响。
-     *
-     * @param url 源码入口地址
      */
     void addSourceEntry(String url);
 }
