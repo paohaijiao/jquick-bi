@@ -35,9 +35,6 @@ public final class JQuickBIInteractionResolver {
 
     /**
      * 校验联动依赖图中不存在环。
-     *
-     * @param config 联动配置
-     * @throws JQuickBIException 配置为空或存在环
      */
     public static void validate(JQuickBIInteractionConfig config) {
         if (config == null) {
@@ -54,8 +51,6 @@ public final class JQuickBIInteractionResolver {
     /**
      * 返回从指定元素出发可触达的目标元素。
      *
-     * @param config   联动配置
-     * @param sourceId 来源元素标识
      * @return 目标元素标识清单，按触达顺序排列
      */
     public static List<String> resolveTargets(JQuickBIInteractionConfig config, String sourceId) {
@@ -87,12 +82,6 @@ public final class JQuickBIInteractionResolver {
 
     /**
      * 把来源元素的直接联动规则转换为交互协议清单。
-     *
-     * @param config       联动配置
-     * @param canvas       所属画布
-     * @param sourceId     来源元素标识
-     * @param sourceParams 来源参数
-     * @return 交互协议清单
      */
     public static List<JQuickInteraction> toInteractions(JQuickBIInteractionConfig config, JQuickCanvas canvas, String sourceId, Map<String, Object> sourceParams) {
         validate(config);

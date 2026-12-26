@@ -36,8 +36,6 @@ public class JQuickBIDomainEventPublisher {
 
     /**
      * 返回按优先级排序的监听器清单。
-     *
-     * @return 监听器清单
      */
     public List<JQuickDomainEventListener> listeners() {
         return JQuickSpiRegistry.byPriority(JQuickDomainEventListener.class);

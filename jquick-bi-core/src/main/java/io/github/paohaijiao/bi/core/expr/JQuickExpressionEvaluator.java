@@ -55,13 +55,10 @@ public class JQuickExpressionEvaluator implements JQuickEvaluator {
 
     @Override
     public Object evaluate(String source, Map<String, Object> variables, JQuickBIContext context) {
-        if (source == null || source.trim().isEmpty()) {
-            throw error(JQuickErrorCode.PARAM_REQUIRED, "表达式源文本不能为空");
-        }
+        String script = toScript(source);
         if (variables == null) {
             throw error(JQuickErrorCode.PARAM_REQUIRED, "表达式变量表不能为 null");
         }
-        String script = "return " + stripTerminator(source.trim()) + ";";
         validateSyntax(script);
         Map<String, Object> engineVariables = new LinkedHashMap<String, Object>(variables);
         Object value;
@@ -84,7 +81,25 @@ public class JQuickExpressionEvaluator implements JQuickEvaluator {
         return normalize(value);
     }
 
-    private void validateSyntax(String script) {
+    /**
+     * 校验表达式源文本是否为空并转换为可执行的 return 脚本。
+     *
+     * @param source 表达式源文本
+     * @return 可执行脚本
+     */
+    static String toScript(String source) {
+        if (source == null || source.trim().isEmpty()) {
+            throw error(JQuickErrorCode.PARAM_REQUIRED, "表达式源文本不能为空");
+        }
+        return "return " + stripTerminator(source.trim()) + ";";
+    }
+
+    /**
+     * 复用 jquick-java 的 ANTLR 语法器对表达式脚本做严格语法校验。
+     *
+     * @param script 可执行脚本
+     */
+    static void validateSyntax(String script) {
         try {
             JQuickJavaLexer lexer = new JQuickJavaLexer(CharStreams.fromString(script));
             lexer.removeErrorListeners();
@@ -98,7 +113,7 @@ public class JQuickExpressionEvaluator implements JQuickEvaluator {
         }
     }
 
-    private String stripTerminator(String source) {
+    private static String stripTerminator(String source) {
         String text = source;
         while (text.endsWith(";")) {
             text = text.substring(0, text.length() - 1).trim();
@@ -124,7 +139,7 @@ public class JQuickExpressionEvaluator implements JQuickEvaluator {
         return null;
     }
 
-    private JQuickBIException error(JQuickErrorCode code, String message) {
+    private static JQuickBIException error(JQuickErrorCode code, String message) {
         return JQuickBIException.of(code, message);
     }
 

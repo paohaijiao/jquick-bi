@@ -1,0 +1,8 @@
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIRoundFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIAbsFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIMaxFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIMinFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBILenFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIDivFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBINotFunctionProvider
+io.github.paohaijiao.bi.core.expr.spi.JQuickBIChooseFunctionProvider

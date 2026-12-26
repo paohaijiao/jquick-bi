@@ -16,41 +16,40 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.data.expr;
+package io.github.paohaijiao.bi.core.expr;
 
-import com.github.paohaijiao.spi.anno.Priority;
-import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.expr.JQuickEvaluator;
-import io.github.paohaijiao.bi.core.expr.JQuickExpressionEvaluator;
-
-import java.util.Map;
 
 /**
- * 自研表达式求值适配实现。保留数据模块 SPI 名称，实际求值委托核心表达式引擎。
+ * 源文本表达式对象，仅保存表达式源文本，由 {@link JQuickExpressions} 校验后构造，供绑定与交互协议承载。
+ *
+ * <p>线程安全：构造后源文本不可变。</p>
  */
-@Priority(100)
-public class JQuickBIExpressionEvaluator implements JQuickEvaluator {
+public final class JQuickSourceExpression implements JQuickExpression {
 
-    private final JQuickExpressionEvaluator delegate = new JQuickExpressionEvaluator();
-
-    @Override
-    public Object evaluate(String source, Map<String, Object> variables, JQuickBIContext context) {
-        return delegate.evaluate(source, variables, context);
-    }
+    private final String source;
 
     /**
-     * 求值表达式文本。
+     * 创建源文本表达式对象。
      *
-     * @param source    表达式文本
-     * @param variables 变量映射
-     * @return 求值结果
+     * @param source 表达式源文本，不能为空
+     * @throws JQuickBIException 源文本为空时抛出 PARAM_REQUIRED
      */
-    public Object evaluate(String source, Map<String, Object> variables) {
+    public JQuickSourceExpression(String source) {
         if (source == null || source.trim().isEmpty()) {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "表达式源文本不能为空");
         }
-        return delegate.evaluate(source, variables, null);
+        this.source = source;
+    }
+
+    @Override
+    public String getSource() {
+        return source;
+    }
+
+    @Override
+    public String toString() {
+        return source;
     }
 }

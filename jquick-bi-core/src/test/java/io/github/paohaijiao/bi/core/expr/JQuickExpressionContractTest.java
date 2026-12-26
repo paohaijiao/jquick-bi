@@ -19,6 +19,7 @@
 package io.github.paohaijiao.bi.core.expr;
 
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
+import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -65,16 +66,19 @@ class JQuickExpressionContractTest {
 
 
     @Test
-    void should_accept_non_null_source_when_checking_parser_support() {
-        JQuickExpressionParser parser = new JQuickExpressionParser() {
-            @Override
-            public JQuickExpression parse(String source) {
-                return sourceOf(source);
-            }
-        };
+    void should_build_source_expression_when_parsing_valid_text() {
+        JQuickExpression expression = JQuickExpressions.parse("amount + 1");
+        assertEquals("amount + 1", expression.getSource());
+        assertTrue(expression.isParsed());
+        assertInstanceOf(JQuickSourceExpression.class, expression);
+        JQuickExpressions.validate("amount + 1");
+    }
 
-        assertTrue(parser.supports("   "));
-        assertFalse(parser.supports(null));
+    @Test
+    void should_reject_blank_or_incomplete_source_when_parsing() {
+        assertThrows(JQuickBIException.class, () -> JQuickExpressions.parse("   "));
+        assertThrows(JQuickBIException.class, () -> JQuickExpressions.parse("amount +"));
+        assertThrows(JQuickBIException.class, () -> JQuickExpressions.validate(null));
     }
 
     private JQuickExpression sourceOf(final String source) {
