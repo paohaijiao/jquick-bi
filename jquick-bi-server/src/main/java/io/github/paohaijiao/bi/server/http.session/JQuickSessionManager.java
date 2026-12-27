@@ -16,7 +16,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-package io.github.paohaijiao.bi.server.http;
+package io.github.paohaijiao.bi.server.http.session;
 
 import io.github.paohaijiao.bi.core.auth.JQuickPrincipal;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
