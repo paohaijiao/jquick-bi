@@ -64,9 +64,7 @@ public class JQuickBIChartTranslator implements JQuickComponentTranslator {
     }
 
     @Override
-    public JQuickHtmlNode translate(JQuickCanvasElement element,
-                                    JQuickBIDataSet dataSet,
-                                    JQuickBIContext context) {
+    public JQuickHtmlNode translate(JQuickCanvasElement element, JQuickBIDataSet dataSet, JQuickBIContext context) {
         if (element == null || context == null) {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "画布元素与 BI 上下文不能为 null");
         }
@@ -82,9 +80,7 @@ public class JQuickBIChartTranslator implements JQuickComponentTranslator {
         chart.setHeight(size.getRenderHeight());
         JQuickBITheme theme = JQuickBIThemeRegistry.resolve(chart.getTheme(), options);
         chart.setTheme(theme.getId());
-
         JQuickRenderResult svg = JQuickBIRendererRegistry.render(chart, dataSet == null ? emptyDataSet() : dataSet, "SVG", options);
-
         JQuickHtmlNode root = nodes.createElement("div");
         nodes.setAttribute(root, "class", "jquick-bi-chart");
         nodes.setAttribute(root, "data-chart-id", element.getId());
@@ -101,8 +97,7 @@ public class JQuickBIChartTranslator implements JQuickComponentTranslator {
         JQuickHtmlNode visual = nodes.createElement("div");
         nodes.setAttribute(visual, "class", "jquick-bi-chart-visual");
         nodes.appendChild(root, visual);
-        nodes.appendChild(visual, nodes.createRaw(new String(svg.getContent(),
-                java.nio.charset.StandardCharsets.UTF_8)));
+        nodes.appendChild(visual, nodes.createRaw(new String(svg.getContent(), java.nio.charset.StandardCharsets.UTF_8)));
         return root;
     }
 
@@ -117,8 +112,7 @@ public class JQuickBIChartTranslator implements JQuickComponentTranslator {
         return options;
     }
 
-    private static String style(JQuickCanvasElement element,
-                                JQuickBIChartSizer.JQuickBIRenderSize size) {
+    private static String style(JQuickCanvasElement element, JQuickBIChartSizer.JQuickBIRenderSize size) {
         StringBuilder out = new StringBuilder();
         out.append("position:absolute;left:").append(element.getX()).append("px;top:")
                 .append(element.getY()).append("px;width:")
@@ -133,11 +127,8 @@ public class JQuickBIChartTranslator implements JQuickComponentTranslator {
     }
 
     private static JQuickBIDataSet emptyDataSet() {
-        JQuickBIColumn column = new JQuickBIColumn(
-                "value", "value", JQuickDataType.STRING, true, 0);
-        JQuickBIDataTable table = new JQuickBIDataTable(
-                "empty", new ArrayList<JQuickBIColumn>(Collections.singletonList(column)),
-                Collections.<io.github.paohaijiao.bi.core.model.JQuickBIRow>emptyList());
+        JQuickBIColumn column = new JQuickBIColumn("value", "value", JQuickDataType.STRING, true, 0);
+        JQuickBIDataTable table = new JQuickBIDataTable("empty", new ArrayList<JQuickBIColumn>(Collections.singletonList(column)), Collections.<io.github.paohaijiao.bi.core.model.JQuickBIRow>emptyList());
         return new JQuickBIDataSet("empty", table);
     }
 }
