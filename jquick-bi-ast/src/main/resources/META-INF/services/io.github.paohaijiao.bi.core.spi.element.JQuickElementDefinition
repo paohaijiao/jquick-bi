@@ -1,0 +1,46 @@
+# Copyright (C) 2026 paohaijiao
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Pdf
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Body
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H1
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H2
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H3
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H4
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H5
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$H6
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$P
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Span
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Br
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Tab
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Div
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$List
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Li
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Table
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Tr
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Th
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Td
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Image
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Svg
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Tree
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Button
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Checkbox
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$ComboBoxField
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$TextArea
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$AreaBreak
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$HtmlPageBreak
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$LineSeparator
+io.github.paohaijiao.bi.ast.constraint.JQuickBIAstBuiltinElements$Template
