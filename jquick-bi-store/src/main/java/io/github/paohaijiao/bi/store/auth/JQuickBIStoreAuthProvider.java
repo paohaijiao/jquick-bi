@@ -80,13 +80,6 @@ public final class JQuickBIStoreAuthProvider implements JQuickAuthProvider {
         }
     }
 
-    private static boolean matches(String pattern, String value) {
-        if (pattern == null || "*".equals(pattern) || value == null) {
-            return true;
-        }
-        return pattern.equals(value);
-    }
-
     private static void requireToken(String token) {
         if (token == null || token.trim().isEmpty()) {
             throw JQuickBIException.of(JQuickErrorCode.PARAM_REQUIRED, "会话令牌不能为空");
@@ -140,42 +133,12 @@ public final class JQuickBIStoreAuthProvider implements JQuickAuthProvider {
 
     @Override
     public boolean hasPermission(JQuickPrincipal principal, String resource, String action) {
-        if (principal == null || principal.getRoles() == null) {
-            return false;
-        }
-        boolean allowed = false;
-        for (JQuickRole role : principal.getRoles()) {
-            if (role == null || role.getPermissions() == null) {
-                continue;
-            }
-            for (JQuickPermission permission : role.getPermissions()) {
-                if (permission == null || !matches(permission.getResource(), resource)
-                        || !matches(permission.getAction(), action)) {
-                    continue;
-                }
-                if (permission.getEffect() == JQuickPermissionEffect.DENY) {
-                    return false;
-                }
-                allowed = true;
-            }
-        }
-        return allowed;
+        return JQuickAuthorizationSupport.hasPermission(principal, resource, action);
     }
 
     @Override
     public boolean hasRole(JQuickPrincipal principal, String role) {
-        if (principal == null || role == null || principal.getRoles() == null) {
-            return false;
-        }
-        for (JQuickRole item : principal.getRoles()) {
-            if (item == null) {
-                continue;
-            }
-            if (role.equals(item.getId()) || role.equals(item.getName())) {
-                return true;
-            }
-        }
-        return false;
+        return JQuickAuthorizationSupport.hasRole(principal, role);
     }
 
     @Override

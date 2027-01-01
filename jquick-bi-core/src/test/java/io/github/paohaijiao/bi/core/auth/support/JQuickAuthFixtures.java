@@ -50,7 +50,9 @@ public final class JQuickAuthFixtures {
     private JQuickAuthFixtures() {
     }
 
-    /** 报表查看员：只读销售看板、成本看板与客户明细。 */
+    /**
+     * 报表查看员：只读销售看板、成本看板与客户明细。
+     */
     public static JQuickRole reportViewer() {
         return role("viewer", "报表查看员",
                 permission(SALES_DASHBOARD, READ, JQuickPermissionEffect.ALLOW),
@@ -58,29 +60,34 @@ public final class JQuickAuthFixtures {
                 permission(CUSTOMER_DATASET, READ, JQuickPermissionEffect.ALLOW));
     }
 
-    /** 报表编辑员：可查看并编辑全部看板，但不能发布。 */
+    /**
+     * 报表编辑员：可查看并编辑全部看板，但不能发布。
+     */
     public static JQuickRole reportEditor() {
         return role("editor", "报表编辑员",
                 permission("*", READ, JQuickPermissionEffect.ALLOW),
                 permission("*", EDIT, JQuickPermissionEffect.ALLOW));
     }
 
-    /** 看板发布员：可发布全部看板。 */
+    /**
+     * 看板发布员：可发布全部看板。
+     */
     public static JQuickRole dashboardPublisher() {
-        return role("publisher", "看板发布员",
-                permission("*", PUBLISH, JQuickPermissionEffect.ALLOW));
+        return role("publisher", "看板发布员", permission("*", PUBLISH, JQuickPermissionEffect.ALLOW));
     }
 
-    /** 合规限制：销售看板在发布动作上被单点禁止。 */
+    /**
+     * 合规限制：销售看板在发布动作上被单点禁止。
+     */
     public static JQuickRole salesPublishRestriction() {
-        return role("sales-publish-block", "销售看板发布禁令",
-                permission(SALES_DASHBOARD, PUBLISH, JQuickPermissionEffect.DENY));
+        return role("sales-publish-block", "销售看板发布禁令", permission(SALES_DASHBOARD, PUBLISH, JQuickPermissionEffect.DENY));
     }
 
-    /** 管理员：拥有全部资源与动作。 */
+    /**
+     * 管理员：拥有全部资源与动作。
+     */
     public static JQuickRole administrator() {
-        return role("admin", "系统管理员",
-                permission("*", "*", JQuickPermissionEffect.ALLOW));
+        return role("admin", "系统管理员", permission("*", "*", JQuickPermissionEffect.ALLOW));
     }
 
     public static JQuickPermission permission(String resource, String action, JQuickPermissionEffect effect) {
@@ -95,8 +102,7 @@ public final class JQuickAuthFixtures {
         return principal(id, name, Collections.<String, Object>emptyMap(), roles);
     }
 
-    public static JQuickPrincipal principal(String id, String name,
-                                            Map<String, Object> attributes, JQuickRole... roles) {
+    public static JQuickPrincipal principal(String id, String name, Map<String, Object> attributes, JQuickRole... roles) {
         return new SimplePrincipal(id, name, attributes, Arrays.asList(roles));
     }
 
