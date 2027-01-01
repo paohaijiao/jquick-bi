@@ -18,6 +18,7 @@
  */
 package io.github.paohaijiao.bi.server;
 
+import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.auth.JQuickPrincipal;
 import io.github.paohaijiao.bi.core.auth.JQuickRole;
 import io.github.paohaijiao.bi.core.auth.JQuickSession;
@@ -33,6 +34,7 @@ import java.util.Map;
 /**
  * 测试中经 SPI 注册的鉴权实现。
  */
+@Priority(1)
 public class JQuickBITestAuthProvider implements JQuickAuthProvider {
 
     public static final JQuickPrincipal PRINCIPAL = new JQuickBITestPrincipal();

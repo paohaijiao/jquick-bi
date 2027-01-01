@@ -1,0 +1,4 @@
+io.github.paohaijiao.bi.query.adapter.JQuickBIDatabaseConnectorTypeRule
+io.github.paohaijiao.bi.query.adapter.JQuickBIFileConnectorTypeRule
+io.github.paohaijiao.bi.query.adapter.JQuickBIRestConnectorTypeRule
+io.github.paohaijiao.bi.query.adapter.JQuickBIRedisConnectorTypeRule

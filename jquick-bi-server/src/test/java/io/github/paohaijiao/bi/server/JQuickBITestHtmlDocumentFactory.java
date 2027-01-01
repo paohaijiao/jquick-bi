@@ -18,12 +18,14 @@
  */
 package io.github.paohaijiao.bi.server;
 
+import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlDocument;
 import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlDocumentFactory;
 
 /**
  * 测试中经 SPI 注册的 HTML 文档工厂。
  */
+@Priority(1)
 public class JQuickBITestHtmlDocumentFactory implements JQuickHtmlDocumentFactory {
 
     public static volatile JQuickBITestHtmlDocument LAST;

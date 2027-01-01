@@ -27,16 +27,11 @@
     <packaging>pom</packaging>
     <modules>
         <module>jquick-bi-core</module>
-        <module>jquick-bi-data</module>
-        <module>jquick-bi-semantic</module>
-        <module>jquick-bi-query</module>
-        <module>jquick-bi-server</module>
-        <module>jquick-bi-visual</module>
+        <module>jquick-bi-model</module>
+        <module>jquick-bi-transform</module>
+        <module>jquick-bi-render</module>
         <module>jquick-bi-store</module>
-        <module>jquick-bi-ast</module>
-        <module>jquick-bi-interact</module>
-        <module>jquick-bi-designer</module>
-        <module>jquick-bi-integration</module>
+        <module>jquick-bi-server</module>
     </modules>
     <properties>
        <javelin.version>2.9.0</javelin.version>
@@ -63,27 +58,22 @@
             </dependency>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-data</artifactId>
+                <artifactId>jquick-bi-model</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-semantic</artifactId>
+                <artifactId>jquick-bi-transform</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-query</artifactId>
+                <artifactId>jquick-bi-render</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
                 <artifactId>jquick-bi-server</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-visual</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -134,26 +124,6 @@
             <dependency>
                 <groupId>io.github.paohaijiao</groupId>
                 <artifactId>jquick-bi-store</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-ast</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-interact</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-designer</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.paohaijiao</groupId>
-                <artifactId>jquick-bi-integration</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

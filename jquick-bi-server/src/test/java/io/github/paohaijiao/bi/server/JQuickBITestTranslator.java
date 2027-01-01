@@ -18,6 +18,7 @@
  */
 package io.github.paohaijiao.bi.server;
 
+import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
@@ -27,9 +28,13 @@ import io.github.paohaijiao.bi.core.spi.element.JQuickComponentTranslator;
 /**
  * 测试中经 SPI 注册的元素翻译器。
  */
+@Priority(1)
 public class JQuickBITestTranslator implements JQuickComponentTranslator {
 
     public static volatile int CALLS;
+
+    /** 仅在 server 单元测试中启用，避免覆盖端到端渲染链路。 */
+    public static volatile boolean ENABLED;
 
     @Override
     public String getId() {
@@ -38,7 +43,7 @@ public class JQuickBITestTranslator implements JQuickComponentTranslator {
 
     @Override
     public boolean supports(JQuickCanvasElement element) {
-        return element != null;
+        return ENABLED && element != null;
     }
 
     @Override

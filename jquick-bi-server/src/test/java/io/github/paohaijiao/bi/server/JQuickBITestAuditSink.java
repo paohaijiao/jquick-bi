@@ -18,6 +18,7 @@
  */
 package io.github.paohaijiao.bi.server;
 
+import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.ops.JQuickAuditRecord;
 import io.github.paohaijiao.bi.core.spi.infra.JQuickAuditSink;
 
@@ -29,6 +30,7 @@ import java.util.Map;
 /**
  * 测试中经 SPI 注册的审计实现。
  */
+@Priority(1)
 public class JQuickBITestAuditSink implements JQuickAuditSink {
 
     public static final List<JQuickAuditRecord> RECORDS =

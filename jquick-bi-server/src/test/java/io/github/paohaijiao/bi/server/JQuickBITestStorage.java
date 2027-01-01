@@ -18,6 +18,7 @@
  */
 package io.github.paohaijiao.bi.server;
 
+import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.spi.infra.JQuickStorage;
 
 import java.util.*;
@@ -25,6 +26,7 @@ import java.util.*;
 /**
  * 测试中经 SPI 注册的内存存储。
  */
+@Priority(1)
 public class JQuickBITestStorage implements JQuickStorage {
 
     public static final Map<String, Map<String, Object>> STORE =

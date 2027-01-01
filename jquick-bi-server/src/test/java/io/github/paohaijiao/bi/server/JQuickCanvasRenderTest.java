@@ -27,6 +27,7 @@ import io.github.paohaijiao.bi.server.ops.JQuickBIMetrics;
 import io.github.paohaijiao.bi.server.render.JQuickBIPageAssembler;
 import io.github.paohaijiao.bi.server.render.JQuickBISensitiveMasker;
 import io.github.paohaijiao.bi.server.service.JQuickCanvasService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,6 +54,12 @@ class JQuickCanvasRenderTest {
     void clearStorage() {
         JQuickBITestStorage.STORE.clear();
         JQuickBITestTranslator.CALLS = 0;
+        JQuickBITestTranslator.ENABLED = true;
+    }
+
+    @AfterEach
+    void disableTestTranslator() {
+        JQuickBITestTranslator.ENABLED = false;
     }
 
     @Test
