@@ -24,10 +24,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/query/cache 包级业务测试：缓存读写、容量淘汰与失效。 */
 class CachePackageTest {

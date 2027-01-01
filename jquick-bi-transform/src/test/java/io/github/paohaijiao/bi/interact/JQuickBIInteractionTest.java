@@ -20,12 +20,7 @@ package io.github.paohaijiao.bi.interact;
 
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
-import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
-import io.github.paohaijiao.bi.core.interact.JQuickEditCommandType;
-import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionStatus;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
+import io.github.paohaijiao.bi.core.interact.*;
 import io.github.paohaijiao.bi.interact.client.JQuickBIClientResource;
 import io.github.paohaijiao.bi.interact.client.JQuickBIClientResources;
 import io.github.paohaijiao.bi.interact.dispatch.JQuickBIInteractionDispatcher;
@@ -42,12 +37,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 交互协议、分发、幂等、隔离与客户端资源测试。

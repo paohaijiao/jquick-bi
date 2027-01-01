@@ -23,9 +23,9 @@ import io.github.paohaijiao.bi.core.chart.JQuickChartType;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
+import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.render.JQuickRenderResult;
 import io.github.paohaijiao.bi.core.spi.render.JQuickRenderer;
-import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 
 import java.util.Collections;
 import java.util.List;

@@ -21,9 +21,9 @@ package io.github.paohaijiao.bi.visual.layout;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 按画布元素尺寸、DPI 与缩放系数计算渲染尺寸和断点。

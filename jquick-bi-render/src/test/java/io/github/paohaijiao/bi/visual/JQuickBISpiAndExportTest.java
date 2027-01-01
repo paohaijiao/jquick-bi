@@ -20,12 +20,12 @@ package io.github.paohaijiao.bi.visual;
 
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
 import io.github.paohaijiao.bi.core.chart.JQuickChartType;
+import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.element.JQuickComponentTranslator;
 import io.github.paohaijiao.bi.core.spi.render.JQuickExportRequest;
 import io.github.paohaijiao.bi.core.spi.render.JQuickExportResult;
 import io.github.paohaijiao.bi.core.spi.render.JQuickExportSPI;
 import io.github.paohaijiao.bi.core.spi.render.JQuickRenderer;
-import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.visual.model.JQuickBIChartBuilder;
 import io.github.paohaijiao.bi.visual.render.JQuickBIRendererRegistry;
 import io.github.paohaijiao.bi.visual.support.JQuickBITestSupport;
@@ -34,9 +34,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JQuickBISpiAndExportTest {
 

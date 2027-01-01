@@ -27,18 +27,12 @@ import io.github.paohaijiao.bi.core.semantic.JQuickAggregationType;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import io.github.paohaijiao.bi.semantic.definition.JQuickBIDataSetDefinition;
 import io.github.paohaijiao.bi.semantic.document.JQuickBIDataSetDefinitionDocument;
-import io.github.paohaijiao.bi.semantic.model.JQuickBICalculation;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIDimension;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIHierarchy;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIMetric;
-import io.github.paohaijiao.bi.semantic.model.JQuickBISemanticExpression;
+import io.github.paohaijiao.bi.semantic.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 语义定义文档与快照测试。

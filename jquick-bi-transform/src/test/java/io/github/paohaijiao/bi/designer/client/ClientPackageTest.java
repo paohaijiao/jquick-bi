@@ -21,7 +21,7 @@ package io.github.paohaijiao.bi.designer.client;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** io/github/paohaijiao/bi/designer/client 包级业务测试。 */
 class ClientPackageTest {

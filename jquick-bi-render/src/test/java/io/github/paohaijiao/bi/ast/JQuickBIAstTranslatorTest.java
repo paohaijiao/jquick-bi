@@ -24,8 +24,8 @@ import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.model.*;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
-import io.github.paohaijiao.bi.core.spi.element.JQuickComponentTranslator;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.element.JQuickComponentTranslator;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;

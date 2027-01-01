@@ -24,13 +24,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 查询缓存键。租户、数据源、查询、变量与权限都参与计算，值使用摘要保存。

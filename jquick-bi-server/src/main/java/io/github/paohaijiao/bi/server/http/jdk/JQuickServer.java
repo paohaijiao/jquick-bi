@@ -17,7 +17,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.server.http.jdk;
-import io.github.paohaijiao.bi.server.http.routing.JQuickRouter;
+
 import com.sun.net.httpserver.HttpServer;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
@@ -25,6 +25,7 @@ import io.github.paohaijiao.bi.core.ops.JQuickGlobalConfig;
 import io.github.paohaijiao.bi.server.config.JQuickConfigLoader;
 import io.github.paohaijiao.bi.server.config.JQuickConfigStore;
 import io.github.paohaijiao.bi.server.config.JQuickServerConfig;
+import io.github.paohaijiao.bi.server.http.routing.JQuickRouter;
 import io.github.paohaijiao.bi.server.ops.JQuickBIMetrics;
 
 import java.io.IOException;

@@ -23,11 +23,7 @@ import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
 import io.github.paohaijiao.bi.core.interact.JQuickInteractionStatus;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 交互结果构造入口。处理器与分发器共用，保证结果标识与追踪标识一致。

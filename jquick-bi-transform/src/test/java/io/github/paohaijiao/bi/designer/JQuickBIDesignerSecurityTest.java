@@ -21,11 +21,7 @@ package io.github.paohaijiao.bi.designer;
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
-import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
-import io.github.paohaijiao.bi.core.interact.JQuickEditCommandType;
-import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionStatus;
+import io.github.paohaijiao.bi.core.interact.*;
 import io.github.paohaijiao.bi.designer.client.JQuickBIDesignerResource;
 import io.github.paohaijiao.bi.designer.client.JQuickBIDesignerResources;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandFactory;
@@ -34,23 +30,15 @@ import io.github.paohaijiao.bi.designer.command.JQuickBIEditSubmitter;
 import io.github.paohaijiao.bi.designer.dispatch.JQuickBIEditCommandDispatcher;
 import io.github.paohaijiao.bi.designer.dispatch.JQuickBIEditInteractionHandler;
 import io.github.paohaijiao.bi.designer.draft.JQuickBIDraftStore;
-import io.github.paohaijiao.bi.designer.material.JQuickBIMaterial;
 import io.github.paohaijiao.bi.designer.material.JQuickBIDesignerMaterials;
+import io.github.paohaijiao.bi.designer.material.JQuickBIMaterial;
 import io.github.paohaijiao.bi.designer.support.JQuickBITestCanvas;
 import io.github.paohaijiao.bi.designer.support.JQuickBITestElement;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 授权过滤、交互分发、草稿保存与客户端资源测试。

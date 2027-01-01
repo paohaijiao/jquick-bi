@@ -25,14 +25,10 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureKey;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureTier;
 import io.github.paohaijiao.bi.core.license.JQuickLicenseSupport;
-import io.github.paohaijiao.bi.core.spi.element.JQuickElementDefinition;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.element.JQuickElementDefinition;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 物料来源。元素定义取自 core 的 JQuickElementDefinition，图表类型取自 core 枚举，

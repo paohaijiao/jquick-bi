@@ -23,11 +23,7 @@ import io.github.paohaijiao.bi.core.canvas.JQuickCanvas;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
-import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionStatus;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
+import io.github.paohaijiao.bi.core.interact.*;
 import io.github.paohaijiao.bi.core.spi.interact.JQuickInteractionHandler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 

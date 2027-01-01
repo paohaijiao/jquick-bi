@@ -26,13 +26,7 @@ import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalQuery;
 import io.github.paohaijiao.bi.query.plan.JQuickBIVariableRef;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.regex.Pattern;
 
 /**

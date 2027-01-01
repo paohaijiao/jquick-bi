@@ -24,11 +24,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 交互协议编解码。序列化结果供服务端鉴权、审计与请求传输使用，不写入凭证字段。

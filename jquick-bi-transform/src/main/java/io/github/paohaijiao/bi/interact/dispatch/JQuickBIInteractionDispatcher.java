@@ -23,16 +23,12 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
 import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
-import io.github.paohaijiao.bi.core.spi.interact.JQuickInteractionHandler;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.interact.JQuickInteractionHandler;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import io.github.paohaijiao.bi.interact.protocol.JQuickBIInteractionValidator;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 交互分发器。按交互类型选择最高优先级处理器，并对同一追踪标识的请求做幂等处理。

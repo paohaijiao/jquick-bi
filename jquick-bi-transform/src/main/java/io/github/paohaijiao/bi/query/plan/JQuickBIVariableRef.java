@@ -20,9 +20,9 @@ package io.github.paohaijiao.bi.query.plan;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
+import lombok.Data;
 
 import java.util.regex.Pattern;
-import lombok.Data;
 
 /**
  * 连接器变量引用。生成查询时输出为 {@code {变量名}}。

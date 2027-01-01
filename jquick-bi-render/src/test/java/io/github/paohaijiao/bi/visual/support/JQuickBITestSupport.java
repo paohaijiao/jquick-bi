@@ -22,20 +22,11 @@ import io.github.paohaijiao.bi.core.canvas.JQuickBinding;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.expr.JQuickExpression;
-import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
-import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
+import io.github.paohaijiao.bi.core.model.*;
 import io.github.paohaijiao.bi.core.render.JQuickStyleDeclaration;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import lombok.Data;
+
+import java.util.*;
 
 /**
  * 可视化测试构造工具。

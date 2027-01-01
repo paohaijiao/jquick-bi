@@ -24,8 +24,8 @@ import io.github.paohaijiao.bi.ast.constraint.JQuickBIAstStyleRegistry;
 import io.github.paohaijiao.bi.ast.node.JQuickBIAstElement;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureTier;
-import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlNodeFactory;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlNodeFactory;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

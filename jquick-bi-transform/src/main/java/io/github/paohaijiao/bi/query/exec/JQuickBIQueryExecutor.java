@@ -26,10 +26,10 @@ import io.github.paohaijiao.bi.core.query.JQuickDataPermission;
 import io.github.paohaijiao.bi.core.query.JQuickDataSourceConfig;
 import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
 import io.github.paohaijiao.bi.core.query.JQuickQueryResultMeta;
+import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.infra.JQuickAuditSink;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryCache;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryExecutor;
-import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.query.adapter.JQuickBIConnectorRequest;
 import io.github.paohaijiao.bi.query.cache.JQuickBIInMemoryQueryCache;
 import io.github.paohaijiao.bi.query.cache.JQuickBIQueryCacheKey;
@@ -42,12 +42,7 @@ import io.github.paohaijiao.bi.query.registry.JQuickBIDataSourceRegistry;
 import io.github.paohaijiao.bi.query.spi.JQuickBIConnectorAdapter;
 
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import java.util.concurrent.*;
 
 /**
  * 查询执行器。统一完成权限注入、变量绑定、缓存、超时与结果元信息记录。

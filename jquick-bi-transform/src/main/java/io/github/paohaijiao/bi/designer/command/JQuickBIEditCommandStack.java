@@ -26,7 +26,6 @@ import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
 
 /**
  * 编辑命令栈。一次拖拽只记录一条命令；撤销与重做均生成新命令提交服务端

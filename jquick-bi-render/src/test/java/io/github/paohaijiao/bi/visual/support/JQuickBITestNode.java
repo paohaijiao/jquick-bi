@@ -19,12 +19,12 @@
 package io.github.paohaijiao.bi.visual.support;
 
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 测试中由 AST 层位置提供的节点替身。

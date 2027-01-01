@@ -21,11 +21,11 @@ package io.github.paohaijiao.bi.designer.state;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.interact.JQuickDragState;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
 
 /**
  * 拖拽状态机。状态迁移可观测，非法迁移被拒绝。

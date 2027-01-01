@@ -30,16 +30,9 @@ import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandStack;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditSubmitter;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JQuickBIEditCommandStackTest {
 

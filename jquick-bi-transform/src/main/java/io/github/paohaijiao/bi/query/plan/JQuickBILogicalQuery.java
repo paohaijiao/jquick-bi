@@ -23,15 +23,9 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
 import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
 import io.github.paohaijiao.bi.core.query.JQuickQuerySort;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import lombok.Data;
+
+import java.util.*;
 /**
  * 数据源无关的逻辑查询。字段映射由语义层提供，本模块只负责转换为连接器语法。
  */

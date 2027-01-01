@@ -26,7 +26,6 @@ import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
 import io.github.paohaijiao.bi.query.exec.JQuickBIQueryExecutor;
 
 import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
 /**

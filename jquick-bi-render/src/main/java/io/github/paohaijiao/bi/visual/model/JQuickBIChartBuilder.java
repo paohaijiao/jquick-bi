@@ -18,13 +18,9 @@
  */
 package io.github.paohaijiao.bi.visual.model;
 
-import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
 import io.github.paohaijiao.bi.core.chart.JQuickChartType;
-import io.github.paohaijiao.bi.core.chart.config.JQuickDataLabel;
-import io.github.paohaijiao.bi.core.chart.config.JQuickLegend;
-import io.github.paohaijiao.bi.core.chart.config.JQuickSeries;
-import io.github.paohaijiao.bi.core.chart.config.JQuickTooltip;
+import io.github.paohaijiao.bi.core.chart.config.*;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickFieldMeta;

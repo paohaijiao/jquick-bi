@@ -22,9 +22,7 @@ package io.github.paohaijiao.bi.interact.handler;
 import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/interact/handler 包级业务测试：交互处理器类型分派。 */
 class HandlerPackageTest {

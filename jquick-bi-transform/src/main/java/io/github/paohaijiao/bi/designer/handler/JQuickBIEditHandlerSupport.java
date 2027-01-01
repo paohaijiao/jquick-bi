@@ -20,13 +20,12 @@ package io.github.paohaijiao.bi.designer.handler;
 
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvas;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
-import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommandType;
-import io.github.paohaijiao.bi.core.spi.element.JQuickCanvasElementFactory;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.element.JQuickCanvasElementFactory;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandFactory;
 import io.github.paohaijiao.bi.designer.placement.JQuickBIPlacementValidator;
 

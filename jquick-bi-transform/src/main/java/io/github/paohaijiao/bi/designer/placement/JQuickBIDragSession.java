@@ -30,7 +30,6 @@ import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandFactory;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandStack;
 import io.github.paohaijiao.bi.designer.state.JQuickBIDragStateMachine;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**

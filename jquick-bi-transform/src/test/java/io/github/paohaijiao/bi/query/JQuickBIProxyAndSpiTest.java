@@ -23,9 +23,9 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
 import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
+import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryCache;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryExecutor;
-import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.query.adapter.JQuickBIDefaultConnectorAdapter;
 import io.github.paohaijiao.bi.query.cache.JQuickBIInMemoryQueryCache;
 import io.github.paohaijiao.bi.query.exec.JQuickBIQueryExecutor;
@@ -38,9 +38,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Collections;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JQuickBIProxyAndSpiTest {
 

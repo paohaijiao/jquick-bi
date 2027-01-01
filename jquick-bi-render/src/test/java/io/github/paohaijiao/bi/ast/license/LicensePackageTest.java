@@ -24,9 +24,7 @@ import io.github.paohaijiao.bi.core.license.JQuickFeatureKey;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureTier;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/ast/license 包级业务测试：隔离策略枚举与授权判定。 */
 class LicensePackageTest {

@@ -25,10 +25,7 @@ import io.github.paohaijiao.bi.core.model.JQuickDataType;
 import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/query/plan 包级业务测试：逻辑字段映射与逻辑查询不可变视图。 */
 class PlanPackageTest {

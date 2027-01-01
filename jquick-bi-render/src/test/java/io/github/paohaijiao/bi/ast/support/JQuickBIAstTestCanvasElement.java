@@ -22,10 +22,10 @@ import io.github.paohaijiao.bi.core.canvas.JQuickBinding;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.render.JQuickStyleDeclaration;
+import lombok.Data;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 测试用画布元素。只保存翻译所需字段。

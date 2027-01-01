@@ -20,8 +20,8 @@
 package io.github.paohaijiao.bi.semantic.document;
 
 import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
 import io.github.paohaijiao.bi.core.query.JQuickFilterOperator;
+import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
 import io.github.paohaijiao.bi.core.semantic.JQuickDimension;
 import io.github.paohaijiao.bi.semantic.model.JQuickBIDimension;
 import org.junit.jupiter.api.Test;

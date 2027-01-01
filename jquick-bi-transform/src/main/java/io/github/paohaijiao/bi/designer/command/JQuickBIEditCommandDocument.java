@@ -19,10 +19,10 @@
 package io.github.paohaijiao.bi.designer.command;
 
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
-import lombok.Data;
 /**
  * 命令栈持久化表示。undo 与 redo 均以最近操作在前。
  *

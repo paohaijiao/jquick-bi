@@ -19,8 +19,8 @@
 package io.github.paohaijiao.bi.interact.handler;
 
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
-import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlNodeFactory;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlNodeFactory;
 
 import java.util.ArrayList;
 import java.util.Collections;

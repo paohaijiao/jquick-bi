@@ -31,16 +31,11 @@ import io.github.paohaijiao.bi.visual.theme.JQuickBITheme;
 import io.github.paohaijiao.bi.visual.theme.JQuickBIThemeRegistry;
 
 import javax.imageio.ImageIO;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /**

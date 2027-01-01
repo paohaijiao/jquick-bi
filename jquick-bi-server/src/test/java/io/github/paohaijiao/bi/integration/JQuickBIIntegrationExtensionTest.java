@@ -21,11 +21,10 @@ package io.github.paohaijiao.bi.integration;
 import io.github.paohaijiao.bi.ast.serialize.JQuickBIAstSerializer;
 import io.github.paohaijiao.bi.core.query.JQuickDataSourceConfig;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
+import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.element.JQuickElementDefinition;
 import io.github.paohaijiao.bi.core.spi.element.JQuickHtmlNodeFactory;
-import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.query.spi.JQuickBIConnectorAdapter;
-import io.github.paohaijiao.bi.integration.app.JQuickBIIntegrationFixtures;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -40,10 +39,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * SPI 扩展、授权隔离与依赖边界验证。

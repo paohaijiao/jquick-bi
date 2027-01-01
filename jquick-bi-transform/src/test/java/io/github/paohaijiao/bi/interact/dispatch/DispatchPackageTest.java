@@ -26,9 +26,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/interact/dispatch 包级业务测试：幂等缓存与分派器校验。 */
 class DispatchPackageTest {

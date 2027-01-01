@@ -20,6 +20,7 @@ package io.github.paohaijiao.bi.integration;
 
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 import io.github.paohaijiao.bi.integration.app.JQuickBIIntegrationRuntime;
+import lombok.Data;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -28,11 +29,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import lombok.Data;
+import static org.junit.jupiter.api.Assertions.*;
 /**
  * 按 contextPath 通过 HTTP 访问登录、页面、静态资源与健康检查。
  */

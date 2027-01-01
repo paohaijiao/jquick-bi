@@ -19,15 +19,12 @@
 
 package io.github.paohaijiao.bi.visual.translate;
 
-import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.visual.support.JQuickBITestSupport;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/visual/translate 包级业务测试。 */
 class TranslatePackageTest {

@@ -23,11 +23,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
 import io.github.paohaijiao.bi.core.spi.query.JQuickQueryCache;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 进程内查询缓存，按访问顺序淘汰，支持容量上限与过期时间。

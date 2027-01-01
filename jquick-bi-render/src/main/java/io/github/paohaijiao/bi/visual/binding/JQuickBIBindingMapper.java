@@ -20,30 +20,17 @@ package io.github.paohaijiao.bi.visual.binding;
 
 import io.github.paohaijiao.bi.core.canvas.JQuickBinding;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
-import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
 import io.github.paohaijiao.bi.core.chart.JQuickChartType;
+import io.github.paohaijiao.bi.core.chart.config.JQuickAxis;
 import io.github.paohaijiao.bi.core.chart.config.JQuickSeries;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
-import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickFieldMeta;
+import io.github.paohaijiao.bi.core.model.*;
 import io.github.paohaijiao.bi.visual.model.JQuickBIChartBuilder;
 import io.github.paohaijiao.bi.visual.theme.JQuickBITheme;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 把画布绑定与核心数据集映射为图表模型。仅搬运已有数据值，不计算指标口径。

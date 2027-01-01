@@ -25,12 +25,7 @@ import io.github.paohaijiao.bi.query.convert.JQuickBIConnectorQueryBuilder;
 import io.github.paohaijiao.bi.query.permission.JQuickBIPermissionPlan;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalQuery;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 从上下文与请求中提取白名单变量，并校验查询中的占位符。

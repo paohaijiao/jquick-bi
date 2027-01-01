@@ -19,12 +19,12 @@
 package io.github.paohaijiao.bi.interact.support;
 
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 测试用节点实现，验证交互模块只经 core 节点工厂构建局部片段。

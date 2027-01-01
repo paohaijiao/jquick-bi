@@ -19,27 +19,14 @@
 package io.github.paohaijiao.bi.query;
 
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
-import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
-import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
-import io.github.paohaijiao.bi.core.query.JQuickDataPermission;
-import io.github.paohaijiao.bi.core.query.JQuickDataSourceConfig;
-import io.github.paohaijiao.bi.core.query.JQuickDataSourceType;
-import io.github.paohaijiao.bi.core.query.JQuickFilterOperator;
-import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
-import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
+import io.github.paohaijiao.bi.core.model.*;
+import io.github.paohaijiao.bi.core.query.*;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalField;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalQuery;
 import io.github.paohaijiao.bi.query.plan.JQuickBIVariableRef;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 查询模块测试辅助。

@@ -20,11 +20,11 @@ package io.github.paohaijiao.bi.designer.material;
 
 import io.github.paohaijiao.bi.core.license.JQuickFeatureKey;
 import io.github.paohaijiao.bi.core.license.JQuickFeatureTier;
+import lombok.Data;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.Data;
 
 /**
  * 物料面板条目。条目只描述可拖拽来源，不持有画布元素实例。

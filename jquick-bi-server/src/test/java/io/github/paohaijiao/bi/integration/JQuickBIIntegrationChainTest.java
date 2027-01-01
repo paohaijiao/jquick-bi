@@ -26,8 +26,8 @@ import io.github.paohaijiao.bi.core.interact.JQuickInteractionResult;
 import io.github.paohaijiao.bi.core.interact.JQuickInteractionStatus;
 import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
 import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
-import io.github.paohaijiao.bi.core.spi.render.JQuickExportSPI;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.render.JQuickExportSPI;
 import io.github.paohaijiao.bi.data.canvas.JQuickBICanvas;
 import io.github.paohaijiao.bi.data.canvas.JQuickBICanvasElement;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandFactory;
@@ -36,8 +36,8 @@ import io.github.paohaijiao.bi.integration.app.JQuickBIIntegrationRuntime;
 import io.github.paohaijiao.bi.interact.protocol.JQuickBIInteractionFactory;
 import io.github.paohaijiao.bi.query.exec.JQuickBIQueryOutcome;
 import io.github.paohaijiao.bi.server.config.JQuickConfigLoader;
-import io.github.paohaijiao.bi.server.http.JQuickHttpResponse;
 import io.github.paohaijiao.bi.server.http.JQuickHttpRequest;
+import io.github.paohaijiao.bi.server.http.JQuickHttpResponse;
 import io.github.paohaijiao.bi.store.auth.JQuickBIUser;
 import org.junit.jupiter.api.Test;
 
@@ -45,11 +45,7 @@ import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 十模块端到端装配验证。

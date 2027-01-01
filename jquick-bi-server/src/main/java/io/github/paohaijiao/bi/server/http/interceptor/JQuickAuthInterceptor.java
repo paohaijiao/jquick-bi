@@ -17,13 +17,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 package io.github.paohaijiao.bi.server.http.interceptor;
-import io.github.paohaijiao.bi.server.http.JQuickHttpRequest;
-import io.github.paohaijiao.bi.server.http.JQuickHttpResponse;
-import io.github.paohaijiao.bi.server.http.JQuickHttpInterceptor;
-import io.github.paohaijiao.bi.server.http.session.JQuickBISession;
+
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
 import io.github.paohaijiao.bi.core.spi.infra.JQuickAuthProvider;
+import io.github.paohaijiao.bi.server.http.JQuickHttpInterceptor;
+import io.github.paohaijiao.bi.server.http.JQuickHttpRequest;
+import io.github.paohaijiao.bi.server.http.JQuickHttpResponse;
+import io.github.paohaijiao.bi.server.http.session.JQuickBISession;
 
 import java.util.Arrays;
 import java.util.HashSet;

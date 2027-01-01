@@ -23,8 +23,8 @@ import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
-import io.github.paohaijiao.bi.core.spi.interact.JQuickEditCommandHandler;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
+import io.github.paohaijiao.bi.core.spi.interact.JQuickEditCommandHandler;
 
 import java.util.Optional;
 

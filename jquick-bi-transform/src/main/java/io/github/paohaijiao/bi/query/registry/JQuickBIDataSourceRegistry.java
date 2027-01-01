@@ -23,8 +23,8 @@ import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.query.JQuickDataSourceConfig;
 import io.github.paohaijiao.bi.core.spi.JQuickSpiRegistry;
-import io.github.paohaijiao.bi.query.adapter.JQuickBIDataSourceMetadata;
 import io.github.paohaijiao.bi.query.adapter.JQuickBIConnectorTypeResolver;
+import io.github.paohaijiao.bi.query.adapter.JQuickBIDataSourceMetadata;
 import io.github.paohaijiao.bi.query.plan.JQuickBIVariableRef;
 import io.github.paohaijiao.bi.query.spi.JQuickBIConnectorAdapter;
 

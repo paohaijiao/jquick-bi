@@ -19,8 +19,8 @@
 package io.github.paohaijiao.bi.store.auth;
 
 import io.github.paohaijiao.bi.core.auth.JQuickPermissionEffect;
-import io.github.paohaijiao.bi.core.auth.JQuickSession;
 import io.github.paohaijiao.bi.core.auth.JQuickPrincipal;
+import io.github.paohaijiao.bi.core.auth.JQuickSession;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
@@ -35,11 +35,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JQuickAuthProviderTest {
 

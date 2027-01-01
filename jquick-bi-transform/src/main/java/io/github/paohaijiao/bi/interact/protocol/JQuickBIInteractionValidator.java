@@ -24,11 +24,9 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.expr.JQuickExpression;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
 import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
 import io.github.paohaijiao.bi.core.semantic.JQuickHierarchy;
 
 import java.util.Collection;
-import java.util.Locale;
 import java.util.Map;
 
 /**

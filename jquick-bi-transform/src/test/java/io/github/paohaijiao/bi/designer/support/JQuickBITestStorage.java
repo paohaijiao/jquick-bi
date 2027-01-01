@@ -24,11 +24,7 @@ import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
 import io.github.paohaijiao.bi.core.spi.infra.JQuickStorage;
 import io.github.paohaijiao.bi.core.util.JQuickJsonUtils;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 测试用内存存储。

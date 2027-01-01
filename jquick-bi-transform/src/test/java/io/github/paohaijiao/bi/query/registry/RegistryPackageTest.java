@@ -27,9 +27,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/query/registry 包级业务测试：数据源注册与明文凭据拦截。 */
 class RegistryPackageTest {

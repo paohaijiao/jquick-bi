@@ -22,9 +22,7 @@ package io.github.paohaijiao.bi.ast.factory;
 import io.github.paohaijiao.bi.core.render.JQuickHtmlNode;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/ast/factory 包级业务测试。 */
 class FactoryPackageTest {

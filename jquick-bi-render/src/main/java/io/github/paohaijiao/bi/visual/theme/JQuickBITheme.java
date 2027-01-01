@@ -20,13 +20,9 @@ package io.github.paohaijiao.bi.visual.theme;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import lombok.Data;
+
+import java.util.*;
 /**
  * 图表主题。配色、字体、网格与背景由主题统一提供，不在这里做授权判断。
  */

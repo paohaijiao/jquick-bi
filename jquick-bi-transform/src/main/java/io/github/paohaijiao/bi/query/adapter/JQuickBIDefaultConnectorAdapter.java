@@ -18,8 +18,8 @@
  */
 package io.github.paohaijiao.bi.query.adapter;
 
-import com.github.paohaijiao.param.JContext;
 import com.github.paohaijiao.factory.JQuickConnectorFactory;
+import com.github.paohaijiao.param.JContext;
 import com.github.paohaijiao.spi.anno.Priority;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;

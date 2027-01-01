@@ -18,12 +18,9 @@
  */
 package io.github.paohaijiao.bi.query.xml;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import lombok.Data;
+
+import java.util.*;
 
 /**
  * XML 声明式查询定义。

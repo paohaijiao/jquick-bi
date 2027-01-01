@@ -18,10 +18,10 @@
  */
 package io.github.paohaijiao.bi.core.chart.spi;
 
+import com.example.jquickbi.external.ExternalWidgetSpi;
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
 import io.github.paohaijiao.bi.core.chart.JQuickChartFactory;
 import io.github.paohaijiao.bi.core.chart.JQuickChartType;
-import com.example.jquickbi.external.ExternalWidgetSpi;
 import io.github.paohaijiao.bi.core.chart.example.shadow.ShadowBarSpi;
 import io.github.paohaijiao.bi.core.chart.spi.fixtures.EarlyGlyphSpi;
 import io.github.paohaijiao.bi.core.chart.spi.fixtures.LateGlyphSpi;

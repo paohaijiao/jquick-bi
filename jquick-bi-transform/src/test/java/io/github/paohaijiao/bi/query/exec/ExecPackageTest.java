@@ -27,10 +27,7 @@ import io.github.paohaijiao.bi.query.plan.JQuickBIQueryPlanRegistry;
 import io.github.paohaijiao.bi.query.registry.JQuickBIDataSourceRegistry;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/query/exec 包级业务测试：执行器标识、支持性与构造校验。 */
 class ExecPackageTest {

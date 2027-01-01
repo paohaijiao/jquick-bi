@@ -22,11 +22,7 @@ import io.github.paohaijiao.bi.core.canvas.JQuickCanvas;
 import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.canvas.JQuickPublishStatus;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 测试用画布。仅维护元素与版本，不包含布局算法。

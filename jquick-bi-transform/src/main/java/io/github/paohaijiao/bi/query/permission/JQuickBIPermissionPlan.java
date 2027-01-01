@@ -19,13 +19,9 @@
 package io.github.paohaijiao.bi.query.permission;
 
 import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import lombok.Data;
+
+import java.util.*;
 
 /**
  * 合并后的行级过滤与列级脱敏规则。

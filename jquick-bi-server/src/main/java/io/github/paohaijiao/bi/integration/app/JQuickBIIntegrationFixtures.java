@@ -20,22 +20,13 @@ package io.github.paohaijiao.bi.integration.app;
 
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.chart.JQuickChart;
-import io.github.paohaijiao.bi.core.chart.JQuickChartType;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
 import io.github.paohaijiao.bi.core.layout.JQuickLayoutType;
 import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
 import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
 import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
 import io.github.paohaijiao.bi.core.model.JQuickFieldMeta;
+import io.github.paohaijiao.bi.core.query.*;
 import io.github.paohaijiao.bi.core.semantic.JQuickAggregationType;
-import io.github.paohaijiao.bi.core.query.JQuickDataPermission;
-import io.github.paohaijiao.bi.core.query.JQuickDataSourceConfig;
-import io.github.paohaijiao.bi.core.query.JQuickDataSourceType;
-import io.github.paohaijiao.bi.core.query.JQuickFilterOperator;
-import io.github.paohaijiao.bi.core.query.JQuickQueryFilter;
-import io.github.paohaijiao.bi.core.query.JQuickQueryRequest;
 import io.github.paohaijiao.bi.data.canvas.JQuickBIBinding;
 import io.github.paohaijiao.bi.data.canvas.JQuickBICanvas;
 import io.github.paohaijiao.bi.data.canvas.JQuickBICanvasElement;
@@ -44,22 +35,13 @@ import io.github.paohaijiao.bi.query.plan.JQuickBILogicalField;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalQuery;
 import io.github.paohaijiao.bi.query.plan.JQuickBIVariableRef;
 import io.github.paohaijiao.bi.semantic.definition.JQuickBIDataSetDefinition;
-import io.github.paohaijiao.bi.semantic.model.JQuickBICalculation;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIDimension;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIHierarchy;
-import io.github.paohaijiao.bi.semantic.model.JQuickBIMetric;
-import io.github.paohaijiao.bi.semantic.model.JQuickBISemanticExpression;
+import io.github.paohaijiao.bi.semantic.model.*;
 import io.github.paohaijiao.bi.semantic.query.JQuickBILogicalQueryConverter;
 import io.github.paohaijiao.bi.visual.model.JQuickBIChartBuilder;
+import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import lombok.Data;
+import java.util.*;
 /**
  * 集成示例使用的模型构造入口。只组装公开模型，不持有服务状态。
  */

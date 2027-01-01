@@ -22,11 +22,10 @@ import io.github.paohaijiao.bi.core.canvas.JQuickCanvasElement;
 import io.github.paohaijiao.bi.core.canvas.JQuickElementType;
 import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
+import io.github.paohaijiao.bi.core.interact.JQuickDragState;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommand;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommandType;
-import io.github.paohaijiao.bi.core.interact.JQuickDragState;
 import io.github.paohaijiao.bi.core.interact.JQuickInteraction;
-import io.github.paohaijiao.bi.core.interact.JQuickInteractionType;
 import io.github.paohaijiao.bi.core.layout.JQuickLayoutType;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandFactory;
 import io.github.paohaijiao.bi.designer.command.JQuickBIEditCommandStack;
@@ -40,16 +39,9 @@ import io.github.paohaijiao.bi.designer.support.JQuickBITestCanvas;
 import io.github.paohaijiao.bi.designer.support.JQuickBITestElement;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 命令、坐标、状态机与放置校验测试。

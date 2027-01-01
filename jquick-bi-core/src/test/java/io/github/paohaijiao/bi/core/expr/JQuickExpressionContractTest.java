@@ -18,7 +18,6 @@
  */
 package io.github.paohaijiao.bi.core.expr;
 
-import io.github.paohaijiao.bi.core.context.JQuickBIContext;
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

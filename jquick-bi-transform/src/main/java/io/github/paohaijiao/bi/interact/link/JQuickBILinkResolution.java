@@ -18,9 +18,10 @@
  */
 package io.github.paohaijiao.bi.interact.link;
 
+import lombok.Data;
+
 import java.util.Collections;
 import java.util.List;
-import lombok.Data;
 
 /**
  * 联动解析结果。包含发起元素与全部可达目标元素。

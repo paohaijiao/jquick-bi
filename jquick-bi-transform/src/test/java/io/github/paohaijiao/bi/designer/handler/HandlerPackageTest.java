@@ -22,9 +22,7 @@ package io.github.paohaijiao.bi.designer.handler;
 import io.github.paohaijiao.bi.core.interact.JQuickEditCommandType;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** io/github/paohaijiao/bi/designer/handler 包级业务测试：编辑命令处理器类型分派。 */
 class HandlerPackageTest {

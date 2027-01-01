@@ -20,21 +20,11 @@ package io.github.paohaijiao.bi.query.convert;
 
 import io.github.paohaijiao.bi.core.exception.JQuickBIException;
 import io.github.paohaijiao.bi.core.exception.JQuickErrorCode;
-import io.github.paohaijiao.bi.core.model.JQuickBIColumn;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataSet;
-import io.github.paohaijiao.bi.core.model.JQuickBIDataTable;
-import io.github.paohaijiao.bi.core.model.JQuickDataType;
-import io.github.paohaijiao.bi.core.model.JQuickBIRow;
+import io.github.paohaijiao.bi.core.model.*;
 import io.github.paohaijiao.bi.query.plan.JQuickBILogicalField;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 把连接器返回的数据集转换为 core 数据集，并在本模块内隔离外部库类型。
