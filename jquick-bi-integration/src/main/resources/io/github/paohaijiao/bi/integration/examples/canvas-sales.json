@@ -1,0 +1,65 @@
+{
+  "_license": "AGPL-3.0-or-later; Copyright (C) 2026 paohaijiao",
+  "id": "sales-dashboard",
+  "name": "销售看板",
+  "width": 1024,
+  "height": 768,
+  "background": "#ffffff",
+  "themeRef": "light",
+  "version": 1,
+  "publishStatus": "PUBLISHED",
+  "publishedAt": 1700000000000,
+  "author": "integration",
+  "createdAt": 1700000000000,
+  "updatedAt": 1700000000000,
+  "layoutType": "ABSOLUTE",
+  "metadata": {"source": "jquick-bi-integration"},
+  "elements": [
+    {
+      "id": "chart-1",
+      "elementType": "CHART",
+      "x": 20,
+      "y": 20,
+      "width": 600,
+      "height": 340,
+      "zIndex": 1,
+      "visible": true,
+      "properties": {"title": "地区金额", "chartType": "BAR"},
+      "styleProperties": {"backgroundColor": "#ffffff"},
+      "binding": {"dataSetDefinitionId": "sales", "field": "amount"}
+    },
+    {
+      "id": "table-1",
+      "elementType": "TABLE",
+      "x": 640,
+      "y": 20,
+      "width": 360,
+      "height": 340,
+      "zIndex": 2,
+      "visible": true,
+      "properties": {"title": "销售明细"},
+      "binding": {"dataSetDefinitionId": "sales", "field": "region"}
+    },
+    {
+      "id": "text-1",
+      "elementType": "TEXT",
+      "x": 20,
+      "y": 380,
+      "width": 980,
+      "height": 60,
+      "zIndex": 3,
+      "visible": true,
+      "properties": {"text": "集成示例看板"}
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rule-1",
+      "sourceId": "chart-1",
+      "targetId": "table-1",
+      "type": "FILTER",
+      "enabled": true
+    }
+  ],
+  "versions": []
+}

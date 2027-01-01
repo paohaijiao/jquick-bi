@@ -1,0 +1,40 @@
+{
+  "_license": "AGPL-3.0-or-later; Copyright (C) 2026 paohaijiao",
+  "sections": {
+    "server": {
+      "host": "127.0.0.1",
+      "port": "18082",
+      "contextPath": "/bi-json",
+      "corePoolSize": "2",
+      "maxPoolSize": "8",
+      "workQueueCapacity": "128",
+      "staticDir": "target/jquick-bi-integration/static-json",
+      "staticMapping": "/static",
+      "welcomePage": "/canvas/sales-dashboard",
+      "sourceCodeUrl": "https://github.com/paohaijiao/jquick-bi"
+    },
+    "storage": {
+      "backend": "xml",
+      "xmlDir": "target/jquick-bi-integration/store/xml",
+      "sessionTtlMillis": "7200000"
+    },
+    "datasource": {
+      "id": "h2-sales",
+      "name": "H2 JSON 配置数据源",
+      "type": "DATABASE",
+      "subType": "H2",
+      "driver": "org.h2.Driver",
+      "url": "jdbc:h2:mem:jquick_bi_example_json;DB_CLOSE_DELAY=-1",
+      "username": "biuser",
+      "password": "{biPassword}",
+      "sql": "SELECT REGION, AMOUNT FROM SALES",
+      "cacheEnabled": "true"
+    },
+    "i18n": {
+      "defaultLocale": "zh_CN"
+    },
+    "audit": {
+      "enabled": "true"
+    }
+  }
+}
